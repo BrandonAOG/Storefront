@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<!--
+© 2026 Brandon Keilholz — All rights reserved.
+Created by Brandon Keilholz. Licensed for use by Always On Generators.
+Proprietary. Unauthorized copying or distribution is prohibited.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AOG Walkthrough AI</title>
+<script src="../battery-saver.js"></script>
+<script src="../scroll-lock.js" defer></script>
+<script src="../sounds.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+<script src="../address-lookup.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FBBF24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AOG Forms">
+<style>
+:root{
+  --bg:#f8f9fa; --bg2:#ffffff; --bg3:#f1f3f5; --border:#dee2e6;
+  --text:#1F2937; --text2:#4b5563; --accent:#D97706; --accent2:#B45309;
+  --cyan:#0891b2; --success:#059669; --danger:#DC2626; --warn:#d97706; --info:#2563eb;
+  --shadow:0 2px 8px rgba(0,0,0,.08); --radius:12px;
+}
+.dark{
+  --bg:#0A0E27; --bg2:#0f1535; --bg3:#141a3a; --border:#1e2a4a;
+  --text:#E0F7FF; --text2:#94a3b8; --accent:#00FFC8; --accent2:#06B6D4;
+  --cyan:#00FFC8; --success:#10b981; --danger:#ef4444; --warn:#f59e0b; --info:#60a5fa;
+  --shadow:0 2px 8px rgba(0,255,200,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',system-ui,sans-serif;transition:background .3s,color .3s;-webkit-text-size-adjust:100%}
+.action-bar{display:flex;gap:8px;align-items:center;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top,10px));background:#1a1a2e;position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.ab-btn{background:rgba(255,255,255,.08);color:#D97706;border:1px solid rgba(217,119,6,.35);border-radius:8px;padding:8px 13px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ab-btn:hover{background:rgba(217,119,6,.15)}
+.theme-toggle-ab{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(217,119,6,.35);border-radius:8px;padding:8px 11px;font-size:15px;cursor:pointer}
+.header{position:relative;text-align:center;padding:18px 14px 16px;background:linear-gradient(180deg,#11162e,#0d1226);overflow:hidden}
+.header::before,.header::after{content:'';position:absolute;height:2px;width:80%;left:10%;background:linear-gradient(90deg,transparent,#FBBF24,#F97316,#00D4FF,transparent)}
+.header::before{top:0}.header::after{bottom:0}
+.logo-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.logo-img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(251,191,36,.6))}
+.company-name{font-family:'Orbitron',sans-serif;font-size:clamp(1rem,4.5vw,1.3rem);font-weight:900;letter-spacing:2px;line-height:1.1;background:linear-gradient(135deg,#FBBF24,#F97316 50%,#EA580C);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:left}
+.tool-title{font-family:'Orbitron',sans-serif;font-size:.7rem;letter-spacing:4px;color:#94a3b8;margin-top:6px;text-transform:uppercase}
+.tool-title span{color:#F97316}
+.badge{display:inline-block;margin-top:8px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1px;color:#0a0e27;background:#FBBF24;padding:3px 9px;border-radius:12px}
+.main{padding:16px;max-width:900px;margin:0 auto}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title::before{content:'';width:3px;height:14px;background:var(--accent);border-radius:2px}
+label,.lbl{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:5px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 12px;font-family:'Exo 2',sans-serif;font-size:16px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:90px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--accent);color:#0a0e27;border:none;font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;letter-spacing:.5px;border-radius:10px;padding:13px 14px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.secondary{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn.small{width:auto;padding:9px 13px;font-size:11px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btnrow .btn{width:auto;flex:1 1 160px}
+.hint{font-size:12px;color:var(--text2);line-height:1.5;margin-top:8px}
+.hint a{color:var(--accent)}
+details.settings summary{cursor:pointer;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;list-style:none}
+details.settings summary::-webkit-details-marker{display:none}
+details.settings summary::before{content:'⚙ ';color:var(--accent)}
+.keystate{font-size:11px;font-weight:700;margin-left:6px}
+.keystate.set{color:var(--success)}.keystate.unset{color:var(--warn)}
+.photorow{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.thumb{position:relative;width:76px;height:76px;border-radius:9px;overflow:hidden;border:1px solid var(--border);background:var(--bg3)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .x{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;border:none;font-size:13px;line-height:1;cursor:pointer}
+.addphoto{width:76px;height:76px;border-radius:9px;border:2px dashed var(--border);background:var(--bg3);color:var(--text2);font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;text-transform:none;letter-spacing:0;margin:0}
+.miccol{display:flex;gap:8px;align-items:flex-start}
+.micbtn{flex:none;width:48px;height:48px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:20px;cursor:pointer}
+.micbtn.rec{background:var(--danger);color:#fff;border-color:var(--danger);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.status{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text2);padding:10px 0}
+.spin{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:rgba(220,38,38,.1);border:1px solid var(--danger);color:var(--danger);border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:8px}
+.gate{background:rgba(217,119,6,.1);border:1px dashed var(--accent);border-radius:9px;padding:9px 12px;font-size:12.5px;color:var(--accent);margin-bottom:12px;line-height:1.45}
+.filebox{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px dashed var(--border);border-radius:9px;padding:10px 12px;font-size:13px;margin-top:4px}
+.gpsc{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-top:6px;font-size:13px}
+.gpsc.warn{border-color:#D97706}
+.gpsc .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid var(--border);border-radius:8px;padding:9px 10px;margin-top:6px;color:inherit;font:inherit;cursor:pointer}
+.gpsc .opt b{flex:1}
+.gpsc .opt small{color:var(--text2);white-space:nowrap}
+.gpsc .ok{color:#22c55e;font-weight:700}
+.filebox{flex-wrap:wrap}
+.filebox span{flex:1 1 140px;min-width:120px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* summary */
+.grp{margin-top:12px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.grp>summary{cursor:pointer;padding:10px 12px;background:var(--bg3);font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);list-style:none;display:flex;gap:8px;align-items:center}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary .cnt{margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text2);letter-spacing:0}
+.frow{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:8px;align-items:center;padding:7px 12px;border-top:1px solid var(--border)}
+.frow .fl{font-size:12.5px;color:var(--text2)}
+.frow input,.frow select{padding:7px 9px;font-size:15px}
+.frow.req .fl::after{content:' *';color:var(--danger)}
+.frow.missing{background:rgba(220,38,38,.06)}
+.frow.ai{background:rgba(37,99,235,.06)}
+.src{font-family:'Share Tech Mono',monospace;font-size:10px;padding:2px 7px;border-radius:10px;white-space:nowrap;border:1px solid var(--border);color:var(--text2)}
+.src.heard{color:var(--success);border-color:var(--success)}
+.src.ai{color:var(--info);border-color:var(--info)}
+.src.estimate{color:var(--cyan);border-color:var(--cyan)}
+.src.rule{color:var(--accent);border-color:var(--accent)}
+.src.typed{color:var(--text);}
+.src.missing{color:var(--danger);border-color:var(--danger)}
+.flags{list-style:none;margin-top:6px}
+.flags li{font-size:13px;line-height:1.45;padding:6px 10px;border-left:3px solid var(--warn);background:var(--bg3);border-radius:0 8px 8px 0;margin-bottom:5px}
+.flags li.bad{border-left-color:var(--danger)}
+.flags li.ai{border-left-color:var(--info)}
+/* package */
+.sec{margin-top:16px}
+.sec h3{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:1.2px;color:var(--text);text-transform:uppercase;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:4px 10px;font-size:13.5px}
+.kv div:nth-child(odd){color:var(--text2)}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;margin-bottom:6px;font-size:13px;line-height:1.4}
+.chk .r{flex:none;font-weight:800;font-size:10.5px;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.r.pass{background:rgba(5,150,105,.16);color:var(--success)}
+.r.warn{background:rgba(220,38,38,.14);color:var(--danger)}
+.r.confirm,.r.cant{background:rgba(217,119,6,.18);color:var(--warn)}
+.r.info{background:rgba(37,99,235,.12);color:var(--info)}
+.chk small{display:block;color:var(--text2);font-size:11.5px;margin-top:2px}
+.pl{width:100%;border-collapse:collapse;font-size:13px}
+.pl td{border-top:1px solid var(--border);padding:7px 6px;vertical-align:top}
+.pl td.q{font-weight:800;color:var(--accent);white-space:nowrap;width:1%}
+.pl tr.flag td{background:rgba(217,119,6,.07)}
+.pl tr.sech td{font-size:10px;letter-spacing:.6px;color:var(--text2);font-weight:700;text-transform:uppercase;padding-top:12px;border-top:0}
+.pl small{color:var(--text2);display:block;font-size:11.5px}
+.mono{font-family:'Share Tech Mono',monospace;font-size:12.5px;word-break:break-word}
+.lcres{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.lcres div{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px 10px}
+.lcres b{display:block;font-family:'Orbitron',sans-serif;font-size:13px;margin-top:3px;color:var(--text)}
+.lcres span{font-size:10.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.6px}
+#liveOv{position:fixed;inset:0;z-index:9000;background:#000;display:none;flex-direction:column}
+#liveOv video{flex:1;width:100%;height:100%;object-fit:cover;min-height:0}
+#liveOv.flash::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;animation:lvf .35s ease-out;pointer-events:none}
+@keyframes lvf{0%{opacity:.55}100%{opacity:0}}
+.lv-top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;color:#fff;font:600 14px system-ui;text-shadow:0 1px 3px #000}
+.lv-rec{color:#ef4444;animation:pulse 1.2s infinite}
+.lv-said{position:absolute;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));color:#fff;background:rgba(0,0,0,.55);border-radius:10px;padding:10px 12px;font:15px/1.4 system-ui;max-height:30vh;overflow:auto}
+.lv-bar{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:14px}
+.lv-btn{border:0;border-radius:30px;padding:14px 22px;font:700 16px system-ui;background:rgba(255,255,255,.9);color:#111;cursor:pointer}
+.lv-btn.stop{background:#ef4444;color:#fff}
+.thumb .tl{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:9.5px;line-height:1.2;padding:2px 3px;text-align:center}
+.foot-note{font-size:10.5px;color:var(--text2);text-align:center;margin:18px 0 8px;line-height:1.5}
+@media (max-width:560px){ .frow{grid-template-columns:1fr auto} .frow .fl{grid-column:1/3} .row2{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="action-bar">
+  <a class="ab-btn" href="../">🏠 HOME</a>
+  <button class="ab-btn" type="button" onclick="newJob()">↺ NEW JOB</button>
+  <button class="theme-toggle-ab" id="themeBtn" onclick="toggleTheme()" title="Toggle light/dark">🌙</button>
+</div>
+
+<div class="header">
+  <div class="logo-wrap">
+    <img src="../logo.png" alt="AOG" class="logo-img" onerror="this.style.display='none'">
+    <div class="company-name">Always On<br>Generators</div>
+  </div>
+  <div class="tool-title"><span>Walkthrough AI</span> · Install Package</div>
+  <span class="badge">BETA · FIELD TEST</span>
+</div>
+
+<div class="main">
+
+  <!-- AI SETUP -->
+  <div class="card">
+    <details class="settings" id="setBlock">
+      <summary>AI setup <span class="keystate unset" id="keyState">— no key yet</span></summary>
+      <div style="margin-top:12px">
+        <label for="apiKey">Anthropic API key (stays on this device only)</label>
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+        <div class="row2" style="margin-top:10px">
+          <div><label for="model">Model</label><input type="text" id="model" placeholder="claude-sonnet-5-5"></div>
+          <div style="display:flex;align-items:flex-end"><button class="btn small" style="width:100%" onclick="saveKey()">Save</button></div>
+        </div>
+        <label for="speechModel" style="margin-top:12px">Speech from video (free, on this phone)</label>
+        <select id="speechModel" onchange="try{localStorage.setItem('aog_speech_model',this.value)}catch(e){}">
+          <option value="auto">Automatic — Base (~77 MB once), Tiny on low-memory phones</option>
+          <option value="base">Base (~77 MB once) — more accurate</option>
+          <option value="tiny">Tiny (~41 MB once) — faster, for older phones</option>
+        </select>
+        <div class="hint">Model: <b>claude-sonnet-5-5</b> unless you want another. If Anthropic retires the one saved here, Walkthrough AI switches back to this one on its own. Same key as the old Walkthrough tool. It's kept only in this browser and sent only to Anthropic. Without a key Walkthrough AI still reads your narration; the key adds the survey, panel schedules and nameplates.</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 1 CAPTURE -->
+  <div class="card" id="captureCard">
+    <div class="card-title">1 · Capture the job</div>
+
+    <label>Estimate form</label>
+    <div class="filebox"><span id="estName">Not pulled in yet</span>
+      <button class="btn small secondary" type="button" id="estBtn" onclick="useEstimateDraft()" style="text-transform:none;letter-spacing:0">Use this device's Estimate</button>
+      <label class="btn small secondary" for="estInput" style="margin:0;text-transform:none;letter-spacing:0">Estimate PDF</label>
+      <input type="file" id="estInput" accept="application/pdf" hidden>
+    </div>
+    <div class="hint">Reads the hub's Estimate (customer, address, generator, switches, runs, fuel, tank…) straight from its data — no AI key needed. A photo of a paper estimate needs the AI key.</div>
+
+    <label style="margin-top:14px">Job address</label>
+    <div class="filebox"><span id="gpsName">Not set from GPS</span>
+      <button class="btn small secondary" type="button" id="gpsBtn" onclick="gpsLocate(false)" style="text-transform:none;letter-spacing:0">📍 Where I'm standing</button>
+    </div>
+    <div id="gpsBox"></div>
+    <div id="propBox"></div>
+    <div class="hint">Finds the houses nearest you and asks which one you're at, so it never fills in a neighbor's address on its own. Recording the walk-through asks too.</div>
+
+    <label style="margin-top:14px">Site survey (PDF or photo)</label>
+    <div class="filebox"><span id="surveyName">No survey yet</span>
+      <label class="btn small secondary" for="surveyInput" style="margin:0;text-transform:none;letter-spacing:0">Choose</label>
+      <input type="file" id="surveyInput" accept="application/pdf,image/*" hidden>
+    </div>
+
+    <button class="btn" id="liveBtn" type="button" style="margin-top:14px" onclick="startLive()">🎥 Record walk-through (camera + narration)</button>
+    <label class="chk" style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px">
+      <input type="checkbox" id="liveSound" onchange="try{localStorage.setItem('aog_live_sound',this.checked?'1':'0')}catch(e){}" style="width:auto;margin-top:2px">
+      <span>🔊 Keep the sound in the video and write out what I said when I stop (no live words; free, on this phone)</span></label>
+    <div class="hint">Off: films and listens at the same time — your words become the transcript live, a picture is grabbed each time you name a stop (meter, panel, switch space, generator spot…), and the video is silent. On: the video keeps its sound; when you stop, the phone writes out what you said and takes each stop’s picture from the moment you said it. A video with sound added below is written out the same way.</div>
+    <div id="speechBox"></div>
+
+    <label style="margin-top:14px">Walk-through narration</label>
+    <div class="miccol">
+      <button class="micbtn" id="micBtn" title="Narrate live (follows the walk-through script)" onclick="toggleMic()" aria-label="Narrate">🎙️</button>
+      <textarea id="transcript" placeholder="Tap 🎙 and talk through Eric's script as you walk: “Address … Customer … Jurisdiction … Generator Generac 26 kW, air-cooled. Fuel: propane …”  Or paste a transcript here."></textarea>
+    </div>
+    <div class="hint">Say the <b>bold words</b> from the script the same way every time. Narration only? Tap 🎙. A phone can't pull speech out of a video saved earlier, so use 🎥 above, or paste a transcript.</div>
+
+    <label style="margin-top:14px">Video + stills — panels (cover off), panel schedules straight on, nameplates</label>
+    <div class="photorow" id="photoRow">
+      <label class="addphoto" for="photoInput" title="Add video or photos">＋</label>
+      <input type="file" id="photoInput" accept="video/*,image/*,application/pdf" multiple hidden>
+    </div>
+    <div class="hint" id="photoHint">Up to 24 pictures. Video is cut into still frames.</div>
+    <div id="liveSave"></div>
+
+    <div class="btnrow">
+      <button class="btn" id="readBtn" onclick="readJob()">✨ Read the walk-through</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <!-- 2 SUMMARY -->
+  <div class="card" id="summaryCard" style="display:none">
+    <div class="card-title">2 · Confirm the summary</div>
+    <div class="gate">Nothing is built until you confirm this. Fix anything it heard or read wrong. <b>Blue</b> = read by AI, <b>red</b> = missing.</div>
+    <ul class="flags" id="flagList"></ul>
+    <div id="fieldGroups"></div>
+    <div class="btnrow">
+      <button class="btn" id="confirmBtn" onclick="confirmSummary()">✓ Confirm & build the package</button>
+    </div>
+    <div id="confirmStatus"></div>
+  </div>
+
+  <!-- 3 PACKAGE -->
+  <div class="card" id="packageCard" style="display:none">
+    <div class="card-title">3 · Install package</div>
+    <div class="gate" id="sheetGate">Built from Eric's template sheet. Only lines marked Current go on the pick list; only signed-off code checks run. <b>Check</b> = count or confirm by hand.</div>
+
+    <div class="sec"><h3>Load calc</h3><div id="lcOut"><div class="status"><span class="spin"></span><span>Running the load calculator…</span></div></div></div>
+    <div class="sec"><h3>Generator &amp; switches</h3><div id="genOut"></div></div>
+    <div class="sec"><h3>Code checks</h3><div id="checksOut"></div></div>
+    <div class="sec"><h3>Riser</h3>
+      <label for="riserLayout">Layout (best match first)</label>
+      <select id="riserLayout" onchange="riserChanged('layout')"></select>
+      <div class="row2" style="margin-top:8px">
+        <div><label for="riserGround">Grounding</label><select id="riserGround" onchange="riserChanged('ground')"><option>Rods</option><option>Ufer</option></select></div>
+        <div><label for="riserKw">kW drawing</label><select id="riserKw" onchange="riserChanged('kw')"></select></div>
+      </div>
+      <div id="riserOut" class="hint"></div>
+      <div class="btnrow"><button class="btn secondary small" onclick="viewRiser()">📄 Open riser (filled in)</button></div>
+    </div>
+    <div class="sec"><h3>Pick list</h3>
+      <div class="btnrow" style="margin:0 0 8px"><button class="btn secondary small" onclick="savePickSheet()">⎙ Pick sheet PDF</button><button class="btn secondary small" onclick="savePickExcel()">📊 Pick sheet Excel</button></div>
+      <div id="pickOut"></div></div>
+    <div class="sec"><h3>Gas</h3><div id="gasOut"></div></div>
+    <div class="sec"><h3>Fill the hub forms</h3>
+      <div class="hint" style="margin-top:0">Each one opens the form filled in. It replaces that form's current draft on this device — crew checks stay blank.</div>
+      <button class="btn" style="margin-top:10px" onclick="fillAll()">⚡ Fill all the forms at once</button>
+      <div id="fillAllOut"></div>
+      <div id="formPdfOut"></div>
+      <div class="btnrow">
+        <button class="btn secondary" onclick="sendTo('site-visit')">📋 Site Visit</button>
+        <button class="btn secondary" onclick="sendTo('pre-checklist')">✅ Pre-Checklist</button>
+        <button class="btn secondary" onclick="sendTo('gas-install')">🔥 Gas Install</button>
+        <button class="btn secondary" onclick="sendTo('elect-install')">⚡ Elect Install</button>
+        <button class="btn secondary" onclick="sendTo('load-calcs')">🧮 Load Calc</button>
+      </div>
+    </div>
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn" onclick="downloadPackage()">⤓ Package PDF</button>
+      <button class="btn secondary" onclick="saveWelcomePack()">🏠 Homeowner welcome package</button>
+      <button class="btn secondary" onclick="openSitePlan()">🗺️ Draft site plan</button>
+      <button class="btn secondary" onclick="copySummary()">📋 Copy summary</button>
+    </div>
+    <div id="sitePlanOut"></div>
+    <div id="pkgStatus"></div>
+  </div>
+
+  <div class="foot-note">Walkthrough AI · Always On Generators · the estimator confirms every package · not a substitute for a field verification</div>
+</div>
+
+<iframe id="plFrame" title="Property Lookup (hidden)" aria-hidden="true" tabindex="-1" style="position:fixed;left:-10000px;top:0;width:900px;height:700px;border:0;visibility:hidden"></iframe>
+<iframe id="fmFrame" title="Form printer (hidden)" aria-hidden="true" tabindex="-1" style="position:fixed;left:-10000px;top:0;width:1100px;height:1400px;border:0;visibility:hidden"></iframe>
+<iframe id="lcFrame" title="Load calculator (hidden)" aria-hidden="true" tabindex="-1" style="position:fixed;left:-10000px;top:0;width:1100px;height:900px;border:0;visibility:hidden"></iframe>
+
+<script src="../update-banner.js"></script>
+<script src="genpack-rules.js"></script>
+<script>window.AOG_RISER_BASE = '../risers/';</script>
+<script src="riser-pack.js"></script>
+<script>window.AOG_ISO_BASE = '../isos/';</script>
+<script src="iso-pack.js"></script>
+<script src="speech.js"></script>
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var G = window.GenPack;
+var darkMode = false;
+function toggleTheme(){ darkMode=!darkMode; document.body.classList.toggle('dark',darkMode); $('themeBtn').textContent=darkMode?'☀️':'🌙'; try{localStorage.setItem('aog-theme',darkMode?'dark':'light')}catch(e){} }
+(function(){ var s=null; try{s=localStorage.getItem('aog-theme')}catch(e){} var p=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches; if(s==='dark'||(!s&&p)){darkMode=true;document.body.classList.add('dark');$('themeBtn').textContent='☀️';} })();
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function confirmBox(msg, title, ok){ return window.AOGConfirm ? AOGConfirm(msg,{title:title||'WALKTHROUGH AI',confirmText:ok||'OK'}) : Promise.resolve(window.confirm(msg)); }
+
+/* ---------- key / model (shared with the old Walkthrough tool) ---------- */
+// Default: Claude Sonnet 5.5 (Sonnet 4.5 was retired on the Claude API 11/30/26). A model the API
+// reports as missing or retired is swapped for this one automatically and the change is saved.
+var K_KEY='aog_anthropic_key', K_MODEL='aog_anthropic_model', DEFAULT_MODEL='claude-sonnet-5-5';
+function getKey(){ try{return (localStorage.getItem(K_KEY)||'').trim()}catch(e){return ''} }
+function getModel(){ try{return (localStorage.getItem(K_MODEL)||DEFAULT_MODEL).trim()||DEFAULT_MODEL}catch(e){return DEFAULT_MODEL} }
+function refreshKeyState(){ var el=$('keyState'); if(getKey()){ el.textContent='✓ key saved'; el.className='keystate set'; } else { el.textContent='— no key yet'; el.className='keystate unset'; } }
+function saveKey(){ try{ localStorage.setItem(K_KEY,$('apiKey').value.trim()); localStorage.setItem(K_MODEL,($('model').value.trim()||DEFAULT_MODEL)); }catch(e){} refreshKeyState(); if(getKey()) $('setBlock').open=false; }
+(function(){ try{ $('apiKey').value=localStorage.getItem(K_KEY)||''; }catch(e){} $('model').value=getModel(); refreshKeyState();
+  try{ $('speechModel').value=localStorage.getItem('aog_speech_model')||'auto'; $('liveSound').checked=localStorage.getItem('aog_live_sound')==='1'; }catch(e){} })();
+
+/* ---------- job state (device only; pictures stay in memory) ---------- */
+var JOB_KEY = 'aog_genpack_job_v1';
+var job = { v:{}, src:{}, transcript:'', confirmed:false, layout:'', grounding:'Rods', kwDrawing:'', aiFlags:[], loads:[], gps:null, prop:null };
+var photos = [], survey = null;
+function saveJob(){ try{ job.transcript=$('transcript').value; localStorage.setItem(JOB_KEY, JSON.stringify(job)); }catch(e){} }
+function loadJob(){
+  try{ var raw=localStorage.getItem(JOB_KEY); if(raw){ var j=JSON.parse(raw); if(j&&j.v) job=Object.assign(job,j); } }catch(e){}
+  $('transcript').value = job.transcript || '';
+  if (job.est) $('estName').textContent = 'Pulled in · ' + (job.estFrom || 'Estimate');
+  if (Object.keys(job.v).length) { renderSummary(); }
+  renderGps(); renderProp();
+  autoEstimate();
+  if (job.confirmed) buildPackage();
+}
+$('transcript').addEventListener('input', function(){ clearTimeout(window._tsT); window._tsT=setTimeout(saveJob,600); });
+function newJob(){
+  confirmBox('Start a new Walkthrough AI job? This clears the narration, pictures and summary on this device.','↺ NEW JOB','New Job').then(function(ok){
+    if(!ok) return;
+    try{ localStorage.removeItem(JOB_KEY); localStorage.removeItem('aog_genpack_fill_all'); }catch(e){}
+    job = { v:{}, src:{}, transcript:'', confirmed:false, layout:'', grounding:'Rods', kwDrawing:'', aiFlags:[], loads:[], gps:null, prop:null };
+    photos=[]; survey=null; gpsPending=null; renderGps(); $('propBox').innerHTML=''; renderPhotos(); $('surveyName').textContent='No survey yet'; $('estName').textContent='Not pulled in yet'; $('transcript').value='';
+    $('summaryCard').style.display='none'; $('packageCard').style.display='none'; setStatus(null);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+}
+
+/* ---------- status ---------- */
+function setStatus(kind,msg,el){
+  el = el || $('status');
+  if(!msg){ el.innerHTML=''; return; }
+  if(kind==='busy') el.innerHTML='<div class="status"><span class="spin"></span><span>'+esc(msg)+'</span></div>';
+  else if(kind==='err') el.innerHTML='<div class="err">'+esc(msg)+'</div>';
+  else el.innerHTML='<div class="status"><span>'+esc(msg)+'</span></div>';
+}
+
+/* ---------- survey ---------- */
+$('surveyInput').addEventListener('change', async function(e){
+  var f=e.target.files[0]; e.target.value=''; if(!f) return;
+  if (f.size > 25*1024*1024) { setStatus('err','That survey is over 25 MB — too big to send. Save a smaller copy or a photo of the page.'); return; }
+  try{
+    if (f.type==='application/pdf') { var est=null; try{ est=await estimateFromPdf(f); }catch(x){} if(est){ applyEstimate(est, f.name); return; } var b64 = await fileB64(f); survey={kind:'pdf',name:f.name,b64:b64}; }
+    else { var d=await downscale(f,2000,0.82); survey={kind:'img',name:f.name,b64:d.b64,media:d.media}; }
+    $('surveyName').textContent = f.name;
+  }catch(err){ setStatus('err','Couldn’t read that survey file.'); }
+});
+/* ---------- the hub's Estimate form: its draft on this device, or the data inside its PDF✎ ---------- */
+function applyEstimate(d, from){
+  var r=G.estimateToFields(d), n=Object.keys(r.v).length;
+  if(!n){ setStatus('err','That Estimate has nothing filled in.'); return false; }
+  job.est=r.v; job.estFrom=from; saveJob();
+  $('estName').textContent=(d.name||'Estimate')+' · '+n+' items · '+from;
+  setStatus('info','Pulled '+n+' items from the Estimate. Narrate or record anything else, then tap ✨ Read the walk-through.');
+  return true;
+}
+/* A fresh job pulls in this device's Estimate on its own when it was saved in the last 12 hours
+   (the visit you're on). Older ones are left alone; "Not this job" takes it back out. */
+function autoEstimate(){
+  if(Object.keys(job.v).length || job.est || job.transcript || photos.length) return;
+  var d=null; try{ d=JSON.parse(localStorage.getItem('aog_estimate_draft')||'null'); }catch(e){}
+  if(!d || !d.__saved_at || Date.now()-d.__saved_at>12*3600*1000) return;
+  if(applyEstimate(d, 'this device, saved '+new Date(d.__saved_at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))){
+    $('status').innerHTML='<div class="status"><span>Pulled in this device’s Estimate'+(d.name?' for '+esc(d.name):'')+' automatically. <a href="#" onclick="dropEstimate();return false">Not this job</a></span></div>';
+  }
+}
+function dropEstimate(){ job.est=null; job.estFrom=null; saveJob(); $('estName').textContent='Not pulled in yet'; setStatus(null); }
+function useEstimateDraft(){
+  var raw=null; try{ raw=localStorage.getItem('aog_estimate_draft'); }catch(e){}
+  if(!raw){ setStatus('err','No Estimate saved on this device. Open the Estimate form here, or choose its PDF.'); return; }
+  try{ var d=JSON.parse(raw); applyEstimate(d, 'this device'+(d.__saved_at?', saved '+new Date(d.__saved_at).toLocaleString():'')); }catch(e){ setStatus('err','Couldn’t read the Estimate draft.'); }
+}
+// The PDF✎ the Estimate makes carries its data as AOGDATA:<base64 JSON> in the PDF keywords.
+async function estimateFromPdf(file){
+  if(!window.PDFLib) throw new Error('PDF library not loaded');
+  var doc=await PDFLib.PDFDocument.load(await file.arrayBuffer(), {ignoreEncryption:true, updateMetadata:false});
+  var kw=String(doc.getKeywords()||''), m=/AOGDATA:([A-Za-z0-9+/=]+)/.exec(kw);
+  if(!m) return null;
+  return JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+}
+$('estInput').addEventListener('change', async function(e){
+  var f=e.target.files[0]; e.target.value=''; if(!f) return;
+  try{ var d=await estimateFromPdf(f); if(!d){ setStatus('err','That PDF has no Estimate data in it. Use a PDF saved with the Estimate’s 📝 PDF✎ button, or add it as a picture with the AI key.'); return; } applyEstimate(d, f.name); }
+  catch(err){ setStatus('err','Couldn’t read that PDF: '+err.message); }
+});
+function fileB64(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]); }; r.onerror=rej; r.readAsDataURL(f); }); }
+
+/* ---------- pictures ---------- */
+var MAX_PICS = 24;
+$('photoInput').addEventListener('change', async function(e){
+  var files=[].slice.call(e.target.files); e.target.value='';
+  for (var i=0;i<files.length;i++){ var f=files[i];
+    try{
+      if(f.type==='application/pdf'){
+        var est2=null; try{ est2=await estimateFromPdf(f); }catch(x){}
+        if(est2) applyEstimate(est2, f.name);
+        else if(!survey){ survey={kind:'pdf',name:f.name,b64:await fileB64(f)}; $('surveyName').textContent=f.name; }
+        else setStatus('err', f.name+' isn’t an Estimate PDF, and a survey is already added.');
+      } else if(f.type.indexOf('video/')===0){
+        setStatus('busy','Pulling still frames from the video…');
+        var frames = await extractFrames(f, Math.max(1, Math.min(12, MAX_PICS - photos.length)));
+        if(!frames.length) setStatus('err','Couldn’t read that video on this device — add photos instead.');
+        else { frames.forEach(function(fr){ fr.fromVideo=f.name; if(photos.length<MAX_PICS) photos.push(fr); }); setStatus(null); }
+        if(window.AOGSpeech) videosToHear.push(f);
+      } else if (photos.length < MAX_PICS) photos.push(await downscale(f,1600,0.8));
+    }catch(err){ setStatus('err','Couldn’t read that file — try another.'); }
+  }
+  renderPhotos();
+  // Videos with sound: write out what was said (on the phone), one at a time, then read the job.
+  var heard=false;
+  while(videosToHear.length){ var vf=videosToHear.shift(); if(await speechFromMedia(vf, {snap:true, name:vf.name})) heard=true; }
+  if(heard) readJob();
+});
+var videosToHear=[];
+
+/* ---------- speech from a video, on the phone (genpack/speech.js) ----------
+   Writes out what was said, adds it to the transcript, and — when a stop is named — takes that stop's
+   picture from the video at the moment it was said (replacing the evenly spaced frames from that video).
+   Returns true when words were added. Never blocks the rest: any failure says so and offers the other ways. */
+var speechCtl=null;
+function fmtT(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+async function speechFromMedia(media, opt){
+  opt=opt||{}; var box=$('speechBox'), ctl=new AbortController(); speechCtl=ctl;
+  var bar=function(pct, msg){ box.innerHTML='<div class="gpsc"><div style="display:flex;gap:8px;align-items:center"><span class="spin"></span><b style="flex:1">'+esc(msg)+'</b>'+
+    '<button type="button" class="btn small secondary" onclick="speechCtl&&speechCtl.abort()">Stop</button></div>'+
+    (pct!=null?'<div style="height:6px;background:var(--bg3);border-radius:4px;margin-top:8px;overflow:hidden"><div style="height:100%;width:'+Math.round(pct*100)+'%;background:#F97316"></div></div>':'')+'</div>'; };
+  var pref='auto'; try{ pref=localStorage.getItem('aog_speech_model')||'auto'; }catch(e){}
+  bar(null, 'Getting the sound out of '+(opt.name?'“'+opt.name+'”':'the video')+'…');
+  try{
+    var r=await AOGSpeech.transcribe(media, { pref:pref, signal:ctl.signal, onProgress:function(p){
+      if(p.phase==='download') bar(p.total?p.loaded/p.total:null, 'Downloading the '+p.model+' speech model — first time only ('+Math.round(p.loaded/1e6)+' of '+Math.round(p.total/1e6)+' MB)');
+      else if(p.phase==='transcribe') bar(p.total?p.done/p.total:null, 'Writing out what was said ('+p.model+') — '+fmtT(p.done)+' of '+fmtT(p.total));
+      else if(p.phase==='fallback') bar(null, 'Base didn’t fit on this phone — switching to Tiny…');
+    }});
+    if(r.silent){ box.innerHTML='<div class="hint">No speech in '+(opt.name?'“'+esc(opt.name)+'”':'that video')+' — it was used for pictures only.</div>'; return false; }
+    if(!r.text){ box.innerHTML='<div class="hint">Nothing was written out'+(r.stopped?' (stopped)':'')+'.</div>'; return false; }
+    var ta=$('transcript'); ta.value=(ta.value.replace(/\s+$/,'')+(ta.value.trim()?' ':'')+r.text).trim(); saveJob();
+    var got=opt.snap ? await snapStops(media, r.segments, opt.name) : 0;
+    box.innerHTML='<div class="hint" style="color:#22c55e">✓ Wrote out '+fmtT(r.seconds)+' of speech with Whisper '+esc(r.model)+(r.stopped?' (stopped early — kept what was done)':'')+(got?' · '+got+' stop picture'+(got>1?'s':'')+' taken from the moments you named them':'')+'. Check the transcript — it can mishear numbers.</div>';
+    return true;
+  }catch(e){
+    box.innerHTML='<div class="err">Couldn’t write out the speech on this phone ('+esc(String(e&&e.message||e).slice(0,140))+'). '+
+      (navigator.onLine===false?'The speech model downloads once with signal — try again with signal. ':'')+'You can still use 🎥 Record with live words, type or paste the transcript, or paste a Voice Memos transcript.</div>';
+    return false;
+  }finally{ speechCtl=null; }
+}
+// Each sentence that names a stop gets one picture, taken at the moment the stop's word is said.
+async function snapStops(media, segs, fromName){
+  var want=[], seen={};
+  (segs||[]).forEach(function(s){
+    var low=String(s.text).toLowerCase(), best=null;
+    STOPS.forEach(function(st){ var m=st[0].exec(low); if(m && (!best || m.index<best.at)) best={at:m.index,label:st[1]}; });
+    if(!best) return;
+    var t=s.start+(s.end-s.start)*Math.min(1, best.at/Math.max(1,low.length))+0.4;
+    if(seen[best.label]!=null && t-seen[best.label]<6) return; seen[best.label]=t;
+    want.push({t:t, label:best.label});
+  });
+  if(!want.length) return 0;
+  // the evenly spaced frames from this video make way for the stop pictures
+  if(fromName) photos=photos.filter(function(p){ return p.fromVideo!==fromName; });
+  var room=Math.max(0, MAX_PICS-photos.length); want=want.slice(0, room);
+  var frames=await framesAt(media, want.map(function(w){ return w.t; }));
+  var n=0; frames.forEach(function(fr,i){ if(fr){ fr.label=want[i].label; photos.push(fr); n++; } });
+  renderPhotos(); return n;
+}
+function framesAt(media, times){
+  return new Promise(function(resolve){
+    var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto';
+    var url=URL.createObjectURL(media), out=[], done=false;
+    function finish(){ if(done) return; done=true; try{URL.revokeObjectURL(url)}catch(e){} resolve(out); }
+    var bail=setTimeout(finish, 30000);
+    function grab(t){ return new Promise(function(res){
+      var to=setTimeout(function(){ v.removeEventListener('seeked',on); out.push(null); res(); }, 5000);
+      function on(){ clearTimeout(to); v.removeEventListener('seeked',on);
+        try{ var max=1600, w=v.videoWidth, h=v.videoHeight, sc=Math.min(1,max/Math.max(w,h)); w=Math.round(w*sc); h=Math.round(h*sc);
+          var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(v,0,0,w,h);
+          var d=c.toDataURL('image/jpeg',0.78); out.push({dataUrl:d,media:'image/jpeg',b64:d.split(',')[1]}); }catch(e){ out.push(null); }
+        res(); }
+      v.addEventListener('seeked',on); try{ v.currentTime=Math.min(t, (isFinite(v.duration)?v.duration-0.05:t)); }catch(e){ clearTimeout(to); out.push(null); res(); }
+    }); }
+    v.onloadedmetadata=async function(){ try{ await v.play(); v.pause(); }catch(e){} for(var i=0;i<times.length;i++){ if(done) break; await grab(times[i]); } clearTimeout(bail); finish(); };
+    v.onerror=function(){ clearTimeout(bail); finish(); };
+    v.src=url;
+  });
+}
+function extractFrames(file, cap){
+  return new Promise(function(resolve){
+    var v=document.createElement('video'); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto';
+    var url=URL.createObjectURL(file), frames=[], done=false;
+    function finish(){ if(done) return; done=true; try{URL.revokeObjectURL(url)}catch(e){} try{v.pause()}catch(e){} resolve(frames); }
+    var bail=setTimeout(finish, 25000);
+    function grabAt(t){ return new Promise(function(res){
+      function on(){ v.removeEventListener('seeked',on);
+        try{ var max=1600, w=v.videoWidth||0, h=v.videoHeight||0; if(!w||!h) return res();
+          var sc=Math.min(1,max/Math.max(w,h)); w=Math.round(w*sc); h=Math.round(h*sc);
+          var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(v,0,0,w,h);
+          var d=c.toDataURL('image/jpeg',0.75); frames.push({dataUrl:d,media:'image/jpeg',b64:d.split(',')[1]});
+        }catch(e){} res(); }
+      v.addEventListener('seeked',on); try{ v.currentTime=t; }catch(e){ res(); }
+    }); }
+    v.onloadedmetadata=async function(){
+      var dur=isFinite(v.duration)&&v.duration>0?v.duration:0;
+      try{ await v.play(); v.pause(); }catch(e){}
+      var times=[]; if(dur){ var n=Math.max(3,Math.min(cap,Math.round(dur/4))); for(var i=0;i<n;i++) times.push(dur*(i+0.5)/n); } else times=[0.1];
+      for(var k=0;k<times.length;k++){ if(done) break; await grabAt(times[k]); }
+      clearTimeout(bail); finish();
+    };
+    v.onerror=function(){ clearTimeout(bail); finish(); };
+    v.src=url;
+  });
+}
+function downscale(file,max,q){
+  return new Promise(function(res,rej){
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){ var w=img.width,h=img.height,sc=Math.min(1,max/Math.max(w,h)); w=Math.round(w*sc); h=Math.round(h*sc);
+      var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url); var d=c.toDataURL('image/jpeg',q); res({dataUrl:d,media:'image/jpeg',b64:d.split(',')[1]}); };
+    img.onerror=function(){ URL.revokeObjectURL(url); rej(new Error('bad image')); };
+    img.src=url;
+  });
+}
+function renderPhotos(){
+  var row=$('photoRow'); row.querySelectorAll('.thumb').forEach(function(t){t.remove();});
+  photos.forEach(function(p,i){ var d=document.createElement('div'); d.className='thumb';
+    d.innerHTML='<img src="'+p.dataUrl+'" alt=""><button class="x" type="button" aria-label="Remove picture">×</button>'+(p.label?'<span class="tl">'+esc(p.label)+'</span>':'');
+    d.querySelector('button').onclick=function(){ photos.splice(i,1); renderPhotos(); };
+    row.insertBefore(d,row.querySelector('.addphoto')); });
+  $('photoHint').textContent = photos.length ? photos.length+' of '+MAX_PICS+' pictures.' : 'Up to '+MAX_PICS+' pictures. Video is cut into still frames.';
+}
+
+/* ---------- live narration ---------- */
+var rec=null, recOn=false, recWant=false;
+function toggleMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ setStatus('err','Live narration isn’t supported in this browser — paste a transcript instead.'); return; }
+  if(recWant){ recWant=false; try{rec.stop()}catch(e){} return; }
+  recWant=true; startRec(SR);
+}
+var recSession=0;
+function startRec(SR){
+  // interimResults: words show up while you're still talking. A phone only calls a sentence "final" after a
+  // pause (often 5–10 s), so waiting for finals is what made the caption — and the pictures — lag behind.
+  rec=new SR(); rec.lang='en-US'; rec.continuous=true; rec.interimResults=true; recSession++;
+  rec.onstart=function(){ recSession++; };   // a restart after a pause numbers its sentences from 0 again
+  rec.onresult=function(e){ var t='', part=''; for(var i=e.resultIndex;i<e.results.length;i++){ var r=e.results[i], tx=r[0].transcript.trim();
+      if(r.isFinal) t+=tx+'. '; else part+=(part?' ':'')+tx;
+      if(window._onPartial && tx) window._onPartial(tx, recSession+':'+i, r.isFinal); }
+    if(t){ var ta=$('transcript'); ta.value=(ta.value.replace(/\s+$/,'')+' '+t).trim(); saveJob(); if(window._onHeard) window._onHeard(t); }
+    if(window._onCaption) window._onCaption(part); };
+  // Phones stop listening after a pause; keep going until the estimator taps stop.
+  rec.onend=function(){ if(recWant){ try{ rec.start(); return; }catch(e){} } recOn=false; recWant=false; $('micBtn').classList.remove('rec'); };
+  rec.onerror=function(ev){ if(ev && (ev.error==='not-allowed'||ev.error==='service-not-allowed')){ recWant=false; setStatus('err','Microphone permission was denied.'); } };
+  try{ rec.start(); recOn=true; $('micBtn').classList.add('rec'); }catch(e){ recWant=false; }
+}
+
+/* ---------- live walk-through: camera + narration together ----------
+   iPhone Safari won't let dictation and a video recording share the microphone, so the
+   camera records picture only and dictation keeps the mic. Each time a stop from Eric's
+   script is named, the frame on screen is kept as a labeled picture. */
+var STOPS = [
+  [/\baddress\b/, 'Front of house'], [/\bservice\b|\bmeter main\b|\bthe meter\b/, 'Meter / service'], [/\bpanel\b/, 'Panel'],
+  [/\bschedule\b/, 'Panel schedule'], [/\bnameplate\b|\bair handler\b|\bcondenser\b/, 'Nameplate'], [/\bswitch space\b/, 'Switch wall'],
+  [/\blb access\b/, 'LB access'], [/\bgenerator spot\b/, 'Generator spot'], [/\bwire run\b/, 'Wire run'], [/\be-?stop\b/, 'E-stop'],
+  [/\bgas meter\b/, 'Gas meter'], [/\btank spot\b/, 'Tank spot'], [/\bregulator\b/, 'Regulator'], [/\bquestion for the pm\b/, 'Question for the PM']
+];
+var live = { stream:null, recorder:null, chunks:[], t0:0, timer:null, lock:null, last:{} };
+function liveOverlay(){
+  var o=$('liveOv'); if(o) return o;
+  o=document.createElement('div'); o.id='liveOv';
+  o.innerHTML='<video id="liveVid" playsinline muted autoplay></video>'+
+    '<div class="lv-top"><span class="lv-rec">● REC</span> <span id="liveTime">0:00</span> · 📸 <span id="liveCount">0</span></div>'+
+    '<div class="lv-said" id="liveSaid">Say the bold words: “Address … Service … Panel … Switch space … Generator spot …”</div>'+
+    '<div class="lv-bar"><button type="button" class="lv-btn" onclick="liveSnap(\'Picture\')">📸 Snap</button><button type="button" class="lv-btn stop" onclick="stopLive()">⏹ Stop</button></div>';
+  document.body.appendChild(o); return o;
+}
+function liveFrame(label){
+  var v=$('liveVid'); if(!v||!v.videoWidth) return false;
+  if(photos.length>=MAX_PICS) { $('liveSaid').textContent='Picture limit reached ('+MAX_PICS+') — remove some after you stop.'; return false; }
+  var max=1600, w=v.videoWidth, h=v.videoHeight, sc=Math.min(1,max/Math.max(w,h)); w=Math.round(w*sc); h=Math.round(h*sc);
+  var c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(v,0,0,w,h);
+  var d=c.toDataURL('image/jpeg',0.78); photos.push({dataUrl:d,media:'image/jpeg',b64:d.split(',')[1],label:label});
+  $('liveCount').textContent=photos.length; renderPhotos();
+  var o=$('liveOv'); o.classList.remove('flash'); void o.offsetWidth; o.classList.add('flash');
+  return true;
+}
+function liveSnap(label){ liveFrame(label||'Picture'); }
+async function startLive(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ setStatus('err','This browser can’t open the camera here.'); return; }
+  live.sound = !!($('liveSound') && $('liveSound').checked && window.AOGSpeech);
+  try{ live.stream=await navigator.mediaDevices.getUserMedia({ video:{ facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080} }, audio:live.sound }); }
+  catch(e){ setStatus('err','Camera permission was denied or the camera is busy.'); return; }
+  var o=liveOverlay(); o.style.display='flex'; var v=$('liveVid'); v.srcObject=live.stream; try{ await v.play(); }catch(e){}
+  if(!(job.gps && job.gps.verified) && !gpsPending) gpsLocate(true);   // asks "which house?" — answered when recording stops
+  live.chunks=[]; live.blob=null; live.last={};
+  try{
+    var types=['video/mp4','video/webm;codecs=vp9','video/webm'], mt=types.filter(function(t){ return window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0];
+    live.recorder=new MediaRecorder(live.stream, mt?{mimeType:mt}:undefined);
+    live.recorder.ondataavailable=function(e){ if(e.data && e.data.size) live.chunks.push(e.data); };
+    live.recorder.start(1000);
+  }catch(e){ live.recorder=null; }    // pictures and narration still work without a saved video
+  live.t0=Date.now(); live.timer=setInterval(function(){ var s=Math.round((Date.now()-live.t0)/1000); $('liveTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); },1000);
+  try{ if(navigator.wakeLock) live.lock=await navigator.wakeLock.request('screen'); }catch(e){}
+  // The picture is taken the moment a stop's word is heard (from the in-progress words), not when the phone
+  // finishes the sentence seconds later — by then the camera has moved on.
+  live.snapped={}; live.heard='';
+  window._onPartial=function(tx, key, isFinal){
+    if(!live.snapped[key]){                            // one picture per sentence: the stop named first in it
+      var low=tx.toLowerCase(), best=null;
+      STOPS.forEach(function(st){ var m=st[0].exec(low); if(m && (!best || m.index<best.at)) best={at:m.index,label:st[1]}; });
+      if(best){
+        live.snapped[key]=best.label;
+        if(!live.last[best.label] || Date.now()-live.last[best.label]>4000){ live.last[best.label]=Date.now(); liveFrame(best.label); }
+      }
+    }
+    if(isFinal) delete live.snapped[key];              // the sentence is done; its slot can be reused after a restart
+  };
+  window._onCaption=function(part){ $('liveSaid').innerHTML=esc(live.heard)+(part?' <span style="opacity:.6">'+esc(part)+'</span>':''); };
+  window._onHeard=function(t){ live.heard=t.trim(); $('liveSaid').textContent=live.heard; };
+  if(live.sound) $('liveSaid').textContent='Recording with sound — say the stops as you go; your words are written out when you stop. 📸 Snap still works.';
+  else if(SR){ if(!recWant){ recWant=true; startRec(SR); } }
+  else $('liveSaid').textContent='Live narration isn’t supported in this browser — pictures only. Type or paste the transcript after.';
+}
+function stopLive(){
+  window._onHeard=null; window._onPartial=null; window._onCaption=null;
+  if(recWant){ recWant=false; try{ rec.stop(); }catch(e){} }
+  clearInterval(live.timer);
+  try{ if(live.lock) live.lock.release(); }catch(e){}
+  var finish=function(){
+    if(live.stream) live.stream.getTracks().forEach(function(t){ t.stop(); });
+    live.stream=null; $('liveOv').style.display='none';
+    if(live.chunks.length){
+      live.blob=new Blob(live.chunks,{type:live.chunks[0].type||'video/mp4'});
+      var ext=/mp4/.test(live.blob.type)?'mp4':'webm';
+      $('liveSave').innerHTML='<div class="hint">Walk-through video recorded ('+(live.blob.size/1048576).toFixed(1)+' MB, '+(live.sound?'with sound':'no sound')+'). <a href="#" id="liveDl">⤓ Save the video</a> — it isn\'t kept after you leave this page.</div>';
+      $('liveDl').onclick=function(ev){ ev.preventDefault(); var a=document.createElement('a'); a.href=URL.createObjectURL(live.blob); a.download='Walk-through '+((job.v&&job.v.customer)||new Date().toLocaleDateString())+'.'+ext; document.body.appendChild(a); a.click(); a.remove(); };
+    }
+    // With sound: write out the recording on the phone first, take each stop's picture from that moment, then read.
+    if(live.sound && live.blob){ speechFromMedia(live.blob, {snap:true}).then(function(){ if($('transcript').value.trim() || photos.length || job.est) readJob(); }); return; }
+    // Straight on to the read — no extra tap. (One AI read when a key is set; the summary is still yours to confirm.)
+    if($('transcript').value.trim() || photos.length || job.est) readJob();
+    else setStatus('info','Recorded '+photos.length+' picture'+(photos.length===1?'':'s')+' but nothing was heard — type or paste the transcript, then tap ✨ Read the walk-through.');
+  };
+  if(live.recorder && live.recorder.state!=='inactive'){ live.recorder.onstop=finish; try{ live.recorder.stop(); }catch(e){ finish(); } } else finish();
+}
+
+/* ---------- read: script parser + optional AI ---------- */
+/* ---------- 📍 job address from GPS, verified ----------
+   GPS in a yard is often 10–30 m off, and the nearest address point can be the house next door.
+   So it never fills anything by itself: it lists the nearest houses with their distance and the
+   estimator taps the one they're at. A rough fix or two houses at about the same distance says so. */
+function mDist(a,b,c,d){ var R=6371000, t=Math.PI/180, x=(d-b)*t*Math.cos((a+c)/2*t), y=(c-a)*t; return Math.sqrt(x*x+y*y)*R; }
+function addrKey(s){ var m=/^\s*(\d+)\s+(?:[NSEW]{1,2}\s+)?([A-Za-z0-9]+)/.exec(String(s||'')); return m?(m[1]+' '+m[2]).toLowerCase():String(s||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function sameAddr(a,b){ return addrKey(a)===addrKey(b); }
+async function nearbyAddresses(lat,lng){
+  var tok=window.AOG_MAPBOX_TOKEN || (window.AOGAddress && AOGAddress.token);
+  var out=[];
+  if(tok){
+    try{
+      var r=await fetch('https://api.mapbox.com/search/geocode/v6/reverse?longitude='+lng+'&latitude='+lat+'&types=address&limit=5&access_token='+tok);
+      var d=r.ok?await r.json():null;
+      ((d&&d.features)||[]).forEach(function(f){
+        var p=f.properties||{}, c=p.context||{}, a=c.address||{}, g=(f.geometry&&f.geometry.coordinates)||[];
+        var street=(a.address_number&&a.street_name)?a.address_number+' '+a.street_name:(p.name||''), city=(c.place||{}).name||'';
+        if(!street) return;
+        out.push({ value:[street,city].filter(Boolean).join(', '), label:p.full_address||[street,city].join(', '), dist:(g.length===2?mDist(lat,lng,g[1],g[0]):null) });
+      });
+    }catch(e){}
+  }
+  if(!out.length && window.AOGAddress){ try{ var one=await AOGAddress.reverse(lat,lng); if(one&&one.value) out.push({ value:one.value, label:one.label, dist:null }); }catch(e){} }
+  var seen={}; out=out.filter(function(o){ var k=addrKey(o.value); if(seen[k]) return false; seen[k]=1; return true; });
+  out.sort(function(a,b){ return (a.dist==null?1e9:a.dist)-(b.dist==null?1e9:b.dist); });
+  return out.slice(0,4);
+}
+var gpsPending=null;
+function gpsLocate(auto){
+  if(!navigator.geolocation){ if(!auto) $('gpsBox').innerHTML='<div class="gpsc warn">This browser can’t give a location — type the address.</div>'; return; }
+  if(!auto) $('gpsBox').innerHTML='<div class="gpsc"><span class="spin"></span> Getting your location…</div>';
+  navigator.geolocation.getCurrentPosition(async function(pos){
+    var lat=pos.coords.latitude, lng=pos.coords.longitude, acc=Math.round(pos.coords.accuracy||0);
+    var list=await nearbyAddresses(lat,lng);
+    gpsPending={lat:lat,lng:lng,acc:acc,at:Date.now(),list:list};
+    renderGps();
+  }, function(err){
+    if(auto) return;
+    $('gpsBox').innerHTML='<div class="gpsc warn">'+(err.code===1?'Location permission is off for this app — allow it in the phone’s settings, or type the address.':err.code===3?'Location timed out — try again.':'Location unavailable — type the address.')+'</div>';
+  }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 });
+}
+function renderGps(){
+  var g=job.gps, P=gpsPending, h='';
+  $('gpsName').textContent = g&&g.verified ? '📍 '+g.value+' · verified on site' : 'Not set from GPS';
+  if(P){
+    var rough=P.acc>25, list=P.list, close2=list.length>1 && list[0].dist!=null && list[1].dist!=null && list[1].dist-list[0].dist<Math.max(12,P.acc);
+    h+='<div class="gpsc'+(rough||close2?' warn':'')+'"><b>Which house are you at?</b> <span class="hint" style="display:inline">GPS good to ±'+P.acc+' m</span>';
+    if(rough) h+='<div class="hint" style="color:#F59E0B">GPS is rough right now — this could be a neighbor’s. Stand at the front door or the meter and tap Try again.</div>';
+    else if(close2) h+='<div class="hint" style="color:#F59E0B">Two houses are about the same distance away — check the number on the house or mailbox.</div>';
+    if(!list.length) h+='<div class="hint">No address found here — type it on the summary.</div>';
+    list.forEach(function(o,i){ h+='<button type="button" class="opt" onclick="gpsPick('+i+')"><b>'+esc(o.value)+'</b><small>'+(o.dist!=null?Math.round(o.dist)+' m away':'')+'</small></button>'; });
+    h+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small secondary" onclick="gpsLocate(false)">↻ Try again</button><button type="button" class="btn small secondary" onclick="gpsCancel()">None of these</button></div></div>';
+  }
+  $('gpsBox').innerHTML=h;
+}
+function gpsPick(i){
+  var P=gpsPending, o=P&&P.list[i]; if(!o) return;
+  job.gps={ lat:P.lat, lng:P.lng, acc:P.acc, at:P.at, value:o.value, label:o.label, dist:o.dist, verified:true };
+  gpsPending=null;
+  if(Object.keys(job.v).length && job.src.address!=='typed'){
+    if(isBlank(job.v.address) || job.src.address==='gps'){ job.v.address=o.value; job.src.address='gps'; }
+    renderSummary();
+  }
+  saveJob(); renderGps();
+  lookupProperty(o.label || o.value);
+}
+function gpsCancel(){ gpsPending=null; renderGps(); }
+
+/* ---------- 🗺 Property Lookup, automatic ----------
+   Runs the hub's own Property Lookup in a hidden frame on the verified address (or the summary's),
+   then brings back jurisdiction, zoning, flood zone / BFE, sq ft, wind speed, the district setbacks
+   and the jurisdiction's generator rule. Free — no AI key. It fills blanks only; a different flood
+   zone from what was heard is flagged, not overwritten. */
+var plBusy=false;
+function sleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+async function lookupProperty(addr){
+  if(!addr || plBusy) return; plBusy=true;
+  var box=$('propBox'); box.innerHTML='<div class="gpsc"><span class="spin"></span> Looking up the property (city limits, zoning, flood, setbacks)…</div>';
+  var fr=$('plFrame');
+  try{
+    await new Promise(function(res,rej){ fr.onload=res; fr.onerror=rej; fr.src='../property-lookup/?walkthrough=1&t='+Date.now(); setTimeout(function(){ rej(new Error('Property Lookup didn’t open')); },25000); });
+    var w=fr.contentWindow, t0=Date.now();
+    while(typeof w.doSearch!=='function' && Date.now()-t0<15000) await sleep(250);
+    if(typeof w.doSearch!=='function') throw new Error('Property Lookup didn’t load');
+    var active=function(){ try{ return w.eval('_lookupActive'); }catch(e){ return 0; } };
+    while(active() && Date.now()-t0<20000) await sleep(300);           // its own start-up lookup of the last place
+    w.__exportData=null;
+    var box2=w.document.getElementById('addr'); box2.value=addr;
+    var p=null; try{ p=w.doSearch(); }catch(e){}
+    var started=false, t1=Date.now();
+    while(Date.now()-t1<45000){
+      await sleep(400);
+      if(active()) started=true;
+      var ed=w.__exportData;
+      if(started && !active() && ed && ed.address) break;
+      // Ambiguous address (several parcels) → look up the spot the estimator verified instead.
+      if(!started && Date.now()-t1>8000 && job.gps && job.gps.verified && typeof w.runLookup==='function'){ started=true; w.__exportData=null; w.runLookup(job.gps.lat, job.gps.lng, {raw:addr}); }
+    }
+    var ed=w.__exportData; if(!ed || !ed.address) throw new Error('no parcel found for that address');
+    await sleep(1200);                                                  // late cards (zoning, wind) land
+    ed=w.__exportData;
+    var sb=null; try{ if(w._sbLoad) await w._sbLoad(); var f=w.setbacksFor && w.setbacksFor(w.__lastCity, w.__lastCounty, ed.zoning); if(f) sb={ name:f.jur.name, reach:f.jur.reach||(f.jur.gen&&f.jur.gen.length?'gen':'equip'), row:f.row||null,
+      rules:(f.jur.gen&&f.jur.gen.length?f.jur.gen:(f.jur.equip||[])).slice(0,3).map(function(g){ return { cite:g.cite, text:String(g.text||'').slice(0,600) }; }) }; }catch(e){}
+    var juris = ed.municipalityLegal || ed.municipality || (ed.county ? ed.county+' County' : '');
+    job.prop={ addr:addr, at:Date.now(), postal:!!w.__cityIsPostal, sb:sb,
+      f:{ jurisdiction:juris, zoning:ed.zoning||'', floodZone:ed.floodZone||'', bfe:ed.bfe, sqft:ed.sqft?+String(ed.sqft).replace(/[^\d.]/g,''):null, wind:ed.windVult||null,
+          parcel:ed.parcelId||'', owner:ed.owner||'', ground:ed.groundElevMed!=null?ed.groundElevMed:null, county:ed.county||'' } };
+    if(Object.keys(job.v).length){ propFill(job.v, job.src); renderSummary(); }
+    saveJob(); renderProp();
+  }catch(e){ box.innerHTML='<div class="gpsc warn">Property Lookup didn’t finish ('+esc(e.message||'error')+'). <a href="#" onclick="lookupProperty(job.v.address||(job.gps&&job.gps.value));return false">Try again</a></div>'; }
+  finally{ plBusy=false; try{ fr.src='about:blank'; }catch(e){} }
+}
+function propFill(v, src){
+  var P=job.prop&&job.prop.f; if(!P) return;
+  var put=function(k,val){ if(val==null||val==='') return; if(isBlank(v[k]) || src[k]==='rule'){ v[k]=val; src[k]='lookup'; } };
+  put('jurisdiction', P.jurisdiction); put('floodZone', P.floodZone); if(P.bfe!=null) put('bfe', P.bfe); if(P.sqft) put('sqft', P.sqft);
+}
+function renderProp(){
+  var P=job.prop, box=$('propBox'); if(!P){ box.innerHTML=''; return; }
+  var f=P.f, sb=P.sb, r=sb&&sb.row, ft=function(x){ return x==null?'—':x+' ft'; };
+  var h='<div class="gpsc"><b>🗺 Property Lookup</b> <span class="hint" style="display:inline">'+esc(P.addr)+'</span>'+
+    '<div style="margin-top:4px">'+[f.jurisdiction&&('<b>'+esc(f.jurisdiction)+'</b>'+(P.postal?' <span style="color:#F59E0B">(from mailing address)</span>':'')), f.zoning&&('Zoning '+esc(f.zoning)), f.floodZone&&('Flood '+esc(f.floodZone)+(f.bfe!=null?' · BFE '+f.bfe:'')), f.wind&&('Wind '+f.wind+' mph'), f.sqft&&(Number(f.sqft).toLocaleString()+' sq ft'), f.parcel&&('Parcel '+esc(f.parcel))].filter(Boolean).join(' · ')+'</div>';
+  if(r) h+='<div style="margin-top:4px">Required setbacks ('+esc(f.zoning)+'): front '+ft(r.front)+' · side '+ft(r.side)+' · rear '+ft(r.rear)+'</div>';
+  else if(sb) h+='<div class="hint">No district setbacks for '+(f.zoning?esc(f.zoning):'this zoning')+' — check the Property Lookup card.</div>';
+  if(sb && sb.rules.length) h+='<details style="margin-top:6px"><summary>'+(sb.reach==='gen'?'⚡ Generator rules':'Equipment rules (no generator rule)')+' — '+esc(sb.name)+'</summary>'+sb.rules.map(function(g){ return '<div class="hint"><b>'+esc(g.cite)+'</b> — '+esc(g.text)+'</div>'; }).join('')+'</details>';
+  h+='<div class="hint">Filled the blanks on the summary (jurisdiction, flood, BFE, sq ft). Setbacks and generator rules are for you to check against the spot.</div></div>';
+  box.innerHTML=h;
+}
+
+async function readJob(){
+  if (recWant) { recWant=false; try{rec.stop()}catch(e){} }
+  var text=$('transcript').value.trim();
+  if(!text && !photos.length && !survey && !job.est){ setStatus('err','Narrate or record the walk-through, pull in the Estimate, or add the survey and pictures first.'); return; }
+  var heard = G.parseScript(text);
+  // keep anything the estimator typed on the summary screen
+  var v = {}, src = {};
+  Object.keys(job.v).forEach(function(k){ if(job.src[k]==='typed'){ v[k]=job.v[k]; src[k]='typed'; } });
+  Object.keys(heard.v).forEach(function(k){ if(src[k]!=='typed'){ v[k]=heard.v[k]; src[k]=heard.src[k]; } });
+  // the Estimate fills what the narration didn't say
+  Object.keys(job.est||{}).forEach(function(k){ if(isBlank(v[k])){ v[k]=job.est[k]; src[k]='estimate'; } });
+  // the address the estimator verified on site (📍) fills a blank address; a different one is flagged on the summary
+  if(job.gps && job.gps.verified && isBlank(v.address)){ v.address=job.gps.value; src.address='gps'; }
+  propFill(v, src);
+  if(isBlank(v.wireMethod)){ v.wireMethod=G.defaultMethod(v); src.wireMethod='rule'; }
+  if(isBlank(v.wireMat)){ v.wireMat='AL'; src.wireMat='rule'; }
+  job.v=v; job.src=src; job.aiFlags=[]; job.confirmed=false; $('packageCard').style.display='none';
+  var key=getKey();
+  if(key && (photos.length || survey || text)){
+    if(navigator.onLine===false){ setStatus('err','Offline — used the narration only. Read it again with signal to add the survey and pictures.'); }
+    else {
+      $('readBtn').disabled=true; setStatus('busy','Reading the survey, panel schedules and nameplates…');
+      try{ await aiRead(text); setStatus(null); }
+      catch(err){ setStatus('err','AI read failed ('+(err&&err.message||'network')+'). The summary below is from the narration only.'); }
+      $('readBtn').disabled=false;
+    }
+  } else if (!key && (photos.length || survey)) { setStatus('err',(photos.length?photos.length+' picture'+(photos.length>1?'s':''):'')+(photos.length&&survey?' and ':'')+(survey?'the survey':'')+(photos.length+(survey?1:0)>1?' weren’t':' wasn’t')+' read — reading pictures and documents needs the AI key (⚙ AI setup at the top). The summary below is from '+[text?'the narration':'', job.est?'the Estimate':''].filter(Boolean).join(' and ')+(text||job.est?'':'nothing yet')+'.'); $('setBlock').open=true; }
+  else setStatus(null);
+  G.syncAppliances(job.v, job.src);   // a gas appliance on the Gas list is a gas load in the load calc
+  // pool equipment read off the panel schedule / nameplates means there is a pool
+  if(isBlank(job.v.hasPool) && (job.loads||[]).some(function(L){ return /^pool_|^spa_/.test(L.type); })){ job.v.hasPool='yes'; job.src.hasPool='ai'; }
+  saveJob(); renderSummary();
+  if(!isBlank(job.v.address) && !(job.prop && sameAddr(job.prop.addr, job.v.address)) && !plBusy) lookupProperty(job.v.address);
+  $('summaryCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function aiPrompt(){
+  var lines = G.FIELDS.map(function(f){ return '- '+f.key+' ('+f.label+')'+(f.options?': one of '+f.options.filter(Boolean).join(' | '):(f.type==='num'?': number':'')); });
+  return "You read a standby-generator site visit for Always On Generators (Florida). Inputs: the estimator's narrated walk-through (keyed to a script), "+
+  "what a local parser already heard, the site survey, and still pictures: panels with covers off, panel schedules, nameplates of air handlers / condensers / big loads, "+
+  "and often photos or screenshots of paperwork — the company's handwritten or printed estimate / intake sheet (customer, address, HOA, sq ft, flood zone, parcel / municipality, generator brand and kW, "+
+  "placement, electric run feet and type, wire AL/CU, number of panels and transfer switches, switch type and amps, grounding update, load shed and circuits, pad / stand height, fuel, tank size, gas appliances, fuel run feet), "+
+  "the hub's Property Lookup screen (parcel, jurisdiction / city or county, zoning, flood zone, lot lines, sq ft), and contracts. Read every one of them.\n"+
+  "Return STRICT JSON only: {\"fields\":{key:value}, \"loads\":[load], \"flags\":[string]}.\n"+
+  "loads = every load you can read off a panel schedule, breaker label or nameplate, for the hub's NEC load calc: "+
+  "{\"type\": one of "+G.LOAD_TYPES.join(' | ')+", \"name\": short label as written, \"va\": nameplate VA (or volts x amps; breaker size x volts x 0.8 only if nothing better — say so in flags), "+
+  "\"volts\": 120 or 240, \"qty\": number, \"gas\": true|false, \"managed\": true if on a load-shed module, \"hp\": motor HP for pool pumps}. "+
+  "Codes: wh water heater, ref refrigerator, frz freezer, dw dishwasher, disp disposal, rh range hood, mw microwave, ice ice maker, mini mini-split, comp compressor, car EV charger, golf golf cart, wine wine cooler, "+
+  "jac jacuzzi tub, shut hurricane shutters, soft water softener, sept septic, irr irrigation, well well pump, fpump fountain pump, elev elevator, gdo garage door, dehum dehumidifier, lift boat lift, htub hot tub, gate gate, cvac central vac, land landscape lighting; "+
+  "anything else with a rating → other. Do NOT list AC / air handlers here (use ahu1..ahu4) and leave out lighting/receptacle circuits.\n"+
+  "Only include a field you can actually read or hear. Never guess a measurement. Use these keys:\n"+lines.join('\n')+"\n"+
+  "ahu1..ahu4: write like \"3 ton / 8 kW\" from condenser tonnage and air-handler strip-heat nameplates. sqft, floodZone, bfe, propLineFt, easement: from the survey. "+
+  "panelBrand: from the panel's label or dead-front (e.g. Square D, Siemens, Eaton, GE, Federal Pacific, Zinsco, Challenger, Pushmatic). "+
+  "panelIssues: anything wrong you can see in the panel pictures, in a few words: double-tapped breakers, scorching or melted insulation, corrosion or water, "+
+  "aluminum branch wiring, split-bus / no main breaker, no open spaces, missing dead-front or knockouts. "+
+  "swLoc: where the estimator says the transfer switch will go — 'at the meter' (beside / next to / under the meter, on the meter wall, or 'here' while standing at the meter), "+
+  "'back-to-back with panel' (outside, on the other side of the wall from Panel A), or 'inside' (inside, next to the panel). "+
+  "hasPool: 'yes' if any picture shows a pool, spa, screened pool cage, pool equipment pad (pump, filter, heater) or a pool sub-panel, or the panel schedule has a pool breaker; "+
+  "'no' only if the walk-through says there is none. poolFeed: 'meter main' or 'Panel A' if you can see where the pool panel is fed from. "+
+  "grounding: from the pictures at the meter / service. Ufer = the grounding electrode conductor (usually bare copper, sometimes green) comes straight out of the slab, foundation or "+
+  "stucco at the base of the wall near the meter with no rod in sight (often a stub through a plastic sleeve or a small box). Rods = the conductor goes down into the dirt to a ground rod, "+
+  "usually with an acorn or bronze clamp at or just under grade. If you can't see where it ends, leave grounding out and say so in flags. "+
+  "meterType: from the meter / main breaker picture. In flags, list anything unreadable, anything you are unsure of, and anything that often causes trouble "+
+  "(AC units, hose bibs, windows, gas meter near the generator, panel brand recalls).";
+}
+async function aiRead(text){
+  try{ return await aiReadWith(text, getModel()); }
+  catch(err){
+    var m=String(err&&err.message||'');
+    if(getModel()!==DEFAULT_MODEL && /model|not[_ ]found|retired|deprecat/i.test(m) && /not[_ ]found|retired|deprecat|does not exist|invalid/i.test(m)){
+      var old=getModel();
+      try{ localStorage.setItem(K_MODEL, DEFAULT_MODEL); }catch(e){} $('model').value=DEFAULT_MODEL;
+      await aiReadWith(text, DEFAULT_MODEL);
+      job.aiFlags.unshift('The saved model '+old+' is no longer available — switched to '+DEFAULT_MODEL+' and saved it.');
+      return;
+    }
+    throw err;
+  }
+}
+async function aiReadWith(text, model){
+  var content=[];
+  if(survey){ if(survey.kind==='pdf') content.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:survey.b64}}); else content.push({type:'image',source:{type:'base64',media_type:survey.media,data:survey.b64}}); }
+  photos.forEach(function(p,i){ if(p.label) content.push({type:'text',text:'Picture '+(i+1)+': '+p.label}); content.push({type:'image',source:{type:'base64',media_type:p.media,data:p.b64}}); });
+  content.push({type:'text',text:'Transcript:\n'+(text||'(none)')+'\n\nAlready heard:\n'+JSON.stringify(job.v)+'\n\nReturn the JSON.'});
+  var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+    headers:{'content-type':'application/json','x-api-key':getKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:model,max_tokens:3000,system:aiPrompt(),messages:[{role:'user',content:content}]})});
+  var j=await r.json().catch(function(){return null;});
+  if(!r.ok) throw new Error((j&&j.error&&j.error.message)||('HTTP '+r.status));
+  var txt=(j&&j.content||[]).map(function(c){return c.text||'';}).join('');
+  var data=parseJSON(txt); if(!data) throw new Error('unexpected reply');
+  var known={}; G.FIELDS.forEach(function(f){ known[f.key]=f; });
+  Object.keys(data.fields||{}).forEach(function(k){
+    var f=known[k], val=data.fields[k]; if(!f || val==null || val==='') return;
+    if(f.options){ val=optOf(f, val); if(val==null) return; }
+    if(job.src[k]==='typed') return;
+    if(job.src[k]==='heard'){ if(String(job.v[k]).toLowerCase()!==String(val).toLowerCase()) job.aiFlags.push(f.label+': heard “'+job.v[k]+'”, pictures/survey say “'+val+'”.'); return; }
+    job.v[k]= f.type==='num' ? (parseFloat(val)||val) : val; job.src[k]='ai';
+  });
+  (data.flags||[]).forEach(function(s){ if(typeof s==='string') job.aiFlags.push(s); });
+  job.loads=(Array.isArray(data.loads)?data.loads:[]).filter(function(L){ return L && G.LOAD_TYPES.indexOf(L.type)>=0; });
+}
+/* The AI sometimes answers a pick-list field in words ("Natural gas", "Propane", "Yes", "Meter Main")
+   instead of the option's code. Match it to the option instead of dropping it. */
+var OPT_WORDS={ ng:/^(ng|natural ?gas|nat ?gas|gas|natural)$/, lp:/^(lp|lpg|propane|liquid propane|lp gas)$/, yes:/^(yes|y|true)$/, no:/^(no|n|false|none)$/ };
+function optOf(f, val){
+  var s=String(val).trim().toLowerCase(), opts=f.options.filter(Boolean);
+  var hit=opts.filter(function(o){ return String(o).toLowerCase()===s; })[0]; if(hit!=null) return hit;
+  hit=opts.filter(function(o){ var re=OPT_WORDS[String(o).toLowerCase()]; return re && re.test(s); })[0]; if(hit!=null) return hit;
+  hit=opts.filter(function(o){ o=String(o).toLowerCase(); return o.length>2 && (s.indexOf(o)===0 || o.indexOf(s)===0); }); return hit.length===1?hit[0]:null;
+}
+function parseJSON(t){ if(!t) return null; var s=t.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+  try{return JSON.parse(s);}catch(e){} var a=s.indexOf('{'),b=s.lastIndexOf('}'); if(a>=0&&b>a){ try{return JSON.parse(s.slice(a,b+1));}catch(e){} } return null; }
+
+/* ---------- summary screen ---------- */
+function srcLabel(s){ return {heard:'heard',ai:'AI read',rule:'rule',typed:'typed',estimate:'estimate',gps:'GPS ✓',lookup:'Property Lookup'}[s]||''; }
+function renderSummary(){
+  $('summaryCard').style.display='';
+  var groups={}, order=[];
+  G.FIELDS.forEach(function(f){ if(!groups[f.group]){groups[f.group]=[];order.push(f.group);} groups[f.group].push(f); });
+  var lp = job.v.fuel==='lp', ng = job.v.fuel==='ng', kohler = job.v.genBrand==='Kohler';
+  var h='';
+  order.forEach(function(g){
+    if (g==='Kohler' && !kohler) return;
+    var list=groups[g].filter(function(f){
+      if(/^tank|^dome$|^teeHouse$|^gph$/.test(f.key) && ng) return false;
+      if(/^ngMeter/.test(f.key) && lp) return false;
+      return true; });
+    var miss=list.filter(function(f){ return G.REQUIRED.indexOf(f.key)>=0 && isBlank(job.v[f.key]); }).length;
+    var filled=list.filter(function(f){ return !isBlank(job.v[f.key]); }).length;
+    h+='<details class="grp"'+(miss||g==='Job'||g==='Contract'?' open':'')+'><summary>'+esc(g)+'<span class="cnt">'+filled+'/'+list.length+(miss?' · '+miss+' missing':'')+'</span></summary>';
+    list.forEach(function(f){
+      var val=job.v[f.key], s=job.src[f.key], req=G.REQUIRED.indexOf(f.key)>=0, blank=isBlank(val);
+      var cls='frow'+(req?' req':'')+(req&&blank?' missing':'')+(s==='ai'?' ai':'');
+      var input;
+      if(f.options){ var opts=f.options.slice(); if(opts[0]!=='') opts.unshift('');
+        input='<select data-k="'+f.key+'" aria-label="'+esc(f.label)+'">'+opts.map(function(o){ return '<option value="'+esc(o)+'"'+(String(val==null?'':val)===o?' selected':'')+'>'+esc(o||'—')+'</option>'; }).join('')+'</select>'; }
+      else input='<input type="'+(f.type==='num'?'text':'text')+'"'+(f.type==='num'?' inputmode="decimal"':'')+' data-k="'+f.key+'" value="'+esc(val==null?'':val)+'" aria-label="'+esc(f.label)+'">';
+      h+='<div class="'+cls+'"><div class="fl">'+esc(f.label)+'</div>'+input+'<span class="src '+(blank?(req?'missing':''):(s||''))+'">'+(blank?(req?'missing':'—'):srcLabel(s))+'</span></div>';
+    });
+    h+='</details>';
+  });
+  $('fieldGroups').innerHTML=h;
+  $('fieldGroups').querySelectorAll('[data-k]').forEach(function(el){
+    el.addEventListener('change', function(){
+      var k=el.dataset.k, f=G.FIELDS.filter(function(x){return x.key===k;})[0], val=el.value.trim();
+      if(val===''){ delete job.v[k]; delete job.src[k]; } else { job.v[k]= f.type==='num' && isFinite(+val) ? +val : val; job.src[k]='typed'; }
+      job.confirmed=false; $('packageCard').style.display='none'; saveJob();
+      var row=el.closest('.frow'), b=row.querySelector('.src'), req=G.REQUIRED.indexOf(k)>=0;
+      row.classList.remove('ai'); row.classList.toggle('missing', req && val==='');
+      b.className='src '+(val===''?(req?'missing':''):'typed'); b.textContent= val===''?(req?'missing':'—'):'typed';
+      if(k==='fuel'||k==='genBrand') renderSummary(); else renderFlags();
+      // A typed (or fixed) address runs Property Lookup on its own, same as the 📍 pick does.
+      if(k==='address' && val && !(job.prop && sameAddr(job.prop.addr, val)) && !plBusy) lookupProperty(val);
+    });
+  });
+  renderFlags();
+}
+function isBlank(x){ return x===undefined||x===null||String(x).trim()===''; }
+function summaryFlags(){
+  var out=[], v=job.v;
+  G.REQUIRED.forEach(function(k){ if(isBlank(v[k])){ var f=G.FIELDS.filter(function(x){return x.key===k;})[0]; out.push({cls:'bad',t:'Missing: '+f.label}); } });
+  if((photos.length||survey) && !getKey()) out.push({cls:'bad',t:'Pictures and the survey aren’t read without an AI key — add it under ⚙ AI setup, then tap ✨ Read again.'});
+  var ai=Object.keys(job.src).filter(function(k){return job.src[k]==='ai';});
+  if(ai.length) out.push({cls:'ai',t:ai.length+' value'+(ai.length>1?'s were':' was')+' read by AI from the survey or pictures — check the blue rows.'});
+  job.aiFlags.forEach(function(s){ out.push({cls:'ai',t:s}); });
+  G.panelFlags(v).forEach(function(s){ out.push({cls:'bad',t:'⚠ '+s}); });
+  var pr=job.prop&&job.prop.f;
+  if(pr && pr.floodZone && !isBlank(v.floodZone) && job.src.floodZone!=='lookup' && String(v.floodZone).split(/\s/)[0].toUpperCase()!==String(pr.floodZone).split(/\s/)[0].toUpperCase())
+    out.push({cls:'bad',t:'Flood zone is '+v.floodZone+' but Property Lookup says '+pr.floodZone+' for this parcel.'});
+  if(pr && pr.jurisdiction && !isBlank(v.jurisdiction) && job.src.jurisdiction!=='lookup' && String(v.jurisdiction).toLowerCase().replace(/[^a-z]/g,'')!==String(pr.jurisdiction).toLowerCase().replace(/[^a-z]/g,''))
+    out.push({cls:'bad',t:'Jurisdiction is “'+v.jurisdiction+'” but Property Lookup says “'+pr.jurisdiction+'” for this address. Clear the box to use Property Lookup’s.'});
+  if(pr && job.prop.postal && job.src.jurisdiction==='lookup') out.push({cls:'',t:'Jurisdiction came from the mailing address (the city-limits service didn’t answer) — check it before permitting.'});
+  if(job.gps && job.gps.verified && !isBlank(v.address) && job.src.address!=='gps' && !sameAddr(v.address, job.gps.value))
+    out.push({cls:'bad',t:'Address is “'+v.address+'” but on site you verified “'+job.gps.value+'” — wrong job, or the wrong house?'});
+  if(v.fuel==='lp' && isBlank(v.tankGal)) out.push({cls:'bad',t:'Propane job with no tank size.'});
+  if(v.workspace && v.workspace!=='clear') out.push({cls:'',t:'Under the meter: '+v.workspace+' — often causes trouble.'});
+  if(isBlank(v.grounding)) out.push({cls:'',t:'Grounding (Ufer or rods) not heard — the riser picker defaults to rods.'});
+  if(v.fuel==='lp' && v.tankPlace==='UG' && isBlank(v.dome)) out.push({cls:'',t:'Underground tank: dome type not heard (concrete or standard).'});
+  if(!isBlank(v.floodZone) && v.floodZone!=='no' && isBlank(v.gradeElev)) out.push({cls:'',t:'Flood zone with no grade elevation at the generator spot — needed for the stand height.'});
+  if(isBlank(v.windowFt) && isBlank(v.doorFt)) out.push({cls:'',t:'Distances from the generator to windows and doors weren’t heard — tape them.'});
+  return out;
+}
+function renderFlags(){ $('flagList').innerHTML = summaryFlags().map(function(f){ return '<li class="'+f.cls+'">'+esc(f.t)+'</li>'; }).join(''); }
+
+function confirmSummary(){
+  var miss=G.REQUIRED.filter(function(k){ return isBlank(job.v[k]); });
+  if(miss.length){ setStatus('err','Fill the missing items first: '+miss.map(function(k){ return G.FIELDS.filter(function(f){return f.key===k;})[0].label; }).join(', ')+'.', $('confirmStatus')); return; }
+  setStatus(null,null,$('confirmStatus'));
+  job.confirmed=true; job.confirmedAt=Date.now(); job.layout=''; job.kwDrawing=''; saveJob(); buildPackage();
+  $('packageCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- package ---------- */
+var pkg = { lc:null, checks:[], iso:null, wire:null, picks:null, layouts:[] };
+async function buildPackage(){
+  if(!(await sheetReady)) return;
+  $('packageCard').style.display='';
+  var v=job.v;
+  pkg.checks=G.codeChecks(v); pkg.iso=G.isoPick(v); pkg.isoAuto=pkg.iso.name; if(job.isoPick && pkg.iso.set){ pkg.iso=Object.assign({}, pkg.iso, {name:job.isoPick, file:job.isoPick+'.pdf', notes:['Picked by hand.']}); } pkg.wire=G.wireFor(v); pkg.sw=G.switchFor(v); pkg.gas=G.gasLegs(v); pkg.spec=G.specFor(v);
+  renderGen(); renderChecks(); renderGas();
+  await loadLayouts(); renderPicks();
+  runLoadCalc();
+}
+function kv(rows){ return '<div class="kv">'+rows.filter(function(r){return r[1]!==''&&r[1]!=null;}).map(function(r){ return '<div>'+esc(r[0])+'</div><div>'+r[1]+'</div>'; }).join('')+'</div>'; }
+function badge(t){ return '<span class="r confirm">'+esc(t)+'</span> '; }
+function renderGen(){
+  var v=job.v, w=pkg.wire, sw=pkg.sw, sp=pkg.spec, btu=G.fullLoadBtu(v);
+  $('genOut').innerHTML = kv([
+    ['Generator', esc([v.genBrand, sp?sp.model:(v.genModel!==v.genBrand?v.genModel:''), v.genKw?v.genKw+' kW':'', v.cooling?v.cooling+'-cooled':'', v.fuel==='lp'?'propane':v.fuel==='ng'?'natural gas':''].filter(Boolean).join(' · '))+(sp?'<small style="display:block;color:var(--text2)">Product specs · row '+sp.row+(sp.notes?' — '+esc(sp.notes):'')+'</small>':'')],
+    ['Switches', (sw.needsSheet?badge('check'):'')+esc(sw.text)+(sw.alt310_12?'<small style="display:block;color:var(--text2)">or '+esc(sw.alt310_12)+'</small>':'')+(sw.src?'<small style="display:block;color:var(--text2)">'+esc(sw.src)+'</small>':'')],
+    ['Generator wire', (w.needsSheet?badge('check'):'')+esc(w.text)+(w.genproNote?'<small style="display:block">'+esc(w.genproNote)+'</small>':'')+(w.src?'<small style="display:block;color:var(--text2)">'+esc(w.src)+'</small>':'')],
+    ['Voltage drop', w.drop!=null?esc(w.drop.toFixed(1)+'% at '+(v.runFt||0)+' ft'+(+v.runFt>200?' (over 200 ft: must be under 3%)':' (200 ft or less: standard sizes)')):''],
+    ['Pass-through', +v.swCount===2?esc(G.passThrough(v.genKw)+' between the switches'):''],
+    ['Full-load Btu/hr', btu?esc(btu.toLocaleString()+(v.fuel==='lp'?' (gal/hr × 91,500)':' (cfh × 1,000)')):(v.fuel?badge('check')+'not on Product specs — enter gal/hr on the summary':'')],
+    ['Pad / stand', esc(G.padFor(v).pad+' — '+G.padFor(v).note)],
+    ['Load-shed', v.lmModules?esc(v.lmModules+' module'+(v.lmModules>1?'s':'')+(v.managedLoads?' · '+v.managedLoads:'')):'']
+  ]);
+}
+function chkRow(c){
+  var lbl={pass:'pass',warn:'fix',confirm:'confirm',cant:'can\'t check',info:'note'}[c.result];
+  return '<div class="chk"><span class="r '+c.result+'">'+lbl+'</span><div><b>'+esc(c.area)+'</b> · '+esc(c.rule)+(c.found?'<small><b>'+esc(c.found)+'</b></small>':'')+'<small>'+esc(c.detail)+'</small><small>'+esc(c.src)+' · Code checks row '+c.row+'</small></div></div>'; }
+function renderChecks(){
+  var c=pkg.checks, top=c.filter(function(x){return x.result==='warn'||x.result==='cant'||x.result==='pass';}), conf=c.filter(function(x){return x.result==='confirm';}), info=c.filter(function(x){return x.result==='info';});
+  var areas=G.areasFor(job.v);
+  $('checksOut').innerHTML = (areas.length?'':'<div class="gate">No city/county rows matched “'+esc(job.v.jurisdiction||'')+'” — only the statewide, NFPA, NEC and company rules ran.</div>')+
+    top.map(chkRow).join('')+
+    '<details class="grp"><summary>Confirm on site<span class="cnt">'+conf.length+'</span></summary><div style="padding:8px">'+conf.map(chkRow).join('')+'</div></details>'+
+    '<details class="grp"><summary>Notes<span class="cnt">'+info.length+'</span></summary><div style="padding:8px">'+info.map(chkRow).join('')+'</div></details>';
+}
+function renderGas(){
+  var v=job.v, iso=pkg.iso, g=pkg.gas;
+  if(!v.fuel){ $('gasOut').innerHTML='<div class="hint">No fuel on the summary.</div>'; return; }
+  var route=[v.gasPolyFt?v.gasPolyFt+' ft underground poly':'', v.gasRigidFt?v.gasRigidFt+' ft rigid':'', v.gasCsstFt?v.gasCsstFt+' ft CSST attic':''].filter(Boolean).join(' · ');
+  var legs=(g.legs||[]).map(function(l){ return esc(l.leg)+': <b>'+esc(l.size||'?')+'</b>'+(l.note?' <small style="color:var(--text2)">'+esc(l.note)+'</small>':''); }).join('<br>');
+  var meter='';
+  if(v.fuel==='ng' && v.ngMeterCfh){ var cfh=Math.round((g.gen||0)/1000)+G.applianceBtu(G.gasApplianceList(v),false).reduce(function(s,a){return s+a.btu/1000;},0); meter=esc(cfh+' cfh needed vs '+v.ngMeterCfh+' cfh meter'+(cfh>v.ngMeterCfh?' — OVER: request a meter upgrade':''))+' <small style="color:var(--text2)">(Code checks row 116 is still Draft)</small>'; }
+  $('gasOut').innerHTML = kv([
+    ['Gas isometric', iso.name?'<span class="mono">'+esc(iso.name)+'</span>':badge('pick')+esc(iso.notes.join(' '))],
+    ['Route', esc(route||'—')+(v.gasNineties?' · '+esc(v.gasNineties)+' nineties':'')],
+    ['Load', g.load?esc(g.load.toLocaleString()+' Btu/hr'+(g.apps&&g.apps.length?' (gen + '+g.apps.map(function(a){return a.name;}).join(', ')+')':'')):''],
+    ['Pipe sizes', legs||esc(g.note||'')],
+    ['Tank', v.fuel==='lp'?esc([v.tankNew, (v.tankCount>1?v.tankCount+' × ':'')+(v.tankGal||'?')+' gal', v.tankPlace, v.dome?v.dome+' dome':''].filter(Boolean).join(' · ')):''],
+    ['NG meter', meter],
+    ['Notes', esc(iso.notes.join(' '))]
+  ]) + isoChooser(iso) + '<div id="isoFlags"></div><div class="btnrow"><button class="btn secondary small" onclick="viewIso()">📄 Open gas iso (filled in)</button></div>';
+  if(iso.name) isoSlots().then(function(all){ var f=G.isoFill(job.v, all[iso.name]); var fl=f.flags;
+    $('isoFlags').innerHTML='<div class="hint">Writes on the iso: '+esc(f.edits.map(function(e){ return e.text; }).join(' · ')||'nothing')+'</div>'+(fl.length?'<ul class="flags">'+fl.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':''); })
+    .catch(function(){ $('isoFlags').innerHTML='<div class="hint">Iso fill-in spots not loaded (isos/slots.json).</div>'; });
+}
+// Change the gas iso by hand when the pick is wrong: every iso in the job's set (AC / LC), the automatic one starred.
+function isoChooser(iso){
+  if(!iso || !iso.set) return '';
+  var set=iso.set, auto=pkg.isoAuto||iso.name, list=G.isoList(set).map(function(n){ return set+' '+n; });
+  return '<label style="margin-top:8px">Gas iso</label><select id="isoChoose" onchange="chooseIso(this.value)">'+
+    list.map(function(n){ return '<option value="'+esc(n)+'"'+(n===iso.name?' selected':'')+'>'+(n===auto?'★ ':'')+esc(n)+'</option>'; }).join('')+'</select>'+
+    (job.isoPick?'<div class="hint">Picked by hand. <a href="#" onclick="chooseIso(\'\');return false">Go back to the automatic pick</a></div>':'');
+}
+function chooseIso(name){ job.isoPick = name && name!==(pkg.isoAuto||'') ? name : null; saveJob(); buildPackage(); }
+var _isoSlots=null;
+function isoSlots(){ if(!_isoSlots) _isoSlots=fetch('../isos/slots.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).catch(function(e){ _isoSlots=null; throw e; }); return _isoSlots; }
+// Write a fill plan onto a PDF: white out each spot and print the new text in the same place,
+// wrapped to the spot's width and shrunk (to 6 pt at the least) to fit the lines the original used.
+/* Write the job's text onto a riser / iso in the drawing's own format: same font and size, the
+   "G1 -" label in its own colour and the rest in the drawing's text colour, over a patch the colour
+   of what's behind it (not a white box). When the G1 callout sits in a bordered box (most risers),
+   the whole box is redrawn: a longer G1 wraps onto another line at full size and the box grows down
+   into the free room under it; only when there's no room does the text get smaller. */
+async function overlay(raw, plan){
+  var P=PDFLib, doc=await P.PDFDocument.load(raw), page=doc.getPages()[0];
+  var F={}; for (var k of ['Helvetica','HelveticaBold','TimesRoman','TimesRomanBold']) F[k]=await doc.embedFont(P.StandardFonts[k]);
+  var C=function(c,d){ c=c||d; return P.rgb(c[0],c[1],c[2]); };
+  plan.edits.forEach(function(e){
+    var sl=e.slot, fam=sl.serif?'TimesRoman':'Helvetica', t=ascii(e.text);
+    if(sl.box && sl.kind==='g1') return boxEdit(e, sl, sl.box, t, fam);
+    if(sl.para) return paraEdit(sl, sl.para, t+(sl.para.rest?' '+ascii(sl.para.rest):''), F[fam+(sl.bold?'Bold':'')]);
+    var f=F[fam+(sl.bold?'Bold':'')], size=sl.size, maxW=sl.kind==='address'?Math.max(sl.w*3,300):Math.max(sl.w, sl.maxW||0), lines;
+    function wrap(sz){ var out=[], cur=''; t.split(' ').forEach(function(wd){ var tt=cur?cur+' '+wd:wd; if(cur && f.widthOfTextAtSize(tt,sz)>maxW){ out.push(cur); cur=wd; } else cur=tt; }); out.push(cur); return out; }
+    var maxLines=Math.max(1, sl.lines||1);
+    lines=wrap(size); while((lines.length>maxLines || lines.some(function(l){return f.widthOfTextAtSize(l,size)>maxW;})) && size>6){ size-=0.25; lines=wrap(size); }
+    var lead=(sl.lead||sl.size*1.2)*(size/sl.size), top=sl.y+sl.h;   // sl.y = bottom of the original block
+    var wd=Math.max(sl.w, Math.max.apply(null, lines.map(function(l){return f.widthOfTextAtSize(l,size);})));
+    page.drawRectangle({x:sl.x-0.6, y:sl.y-0.8, width:wd+1.2, height:sl.h+1.6, color:C(sl.bg,[1,1,1])});
+    lines.forEach(function(l,i){
+      var y=sl.base!=null ? sl.base-(i*lead) : top-sl.size+0.22*sl.size-(i*lead)-(sl.size-size)*0.2, x=sl.x;
+      if(i===0 && sl.label && l.indexOf(ascii(sl.label).trim())===0){
+        var lab=ascii(sl.label); page.drawText(lab,{x:x, y:y, size:size, font:f, color:C(sl.labelColor,[0,0,0])});
+        x+=f.widthOfTextAtSize(lab,size); l=l.slice(lab.length).replace(/^\s+/,'');
+      }
+      page.drawText(l,{x:x, y:y, size:size, font:f, color:C(sl.color,[0,0,0])});
+    });
+  });
+  // On most risers the callout's border is a PDF "Square" annotation, which always draws on top of the
+  // page — so it is taken off and redrawn (at the new size) instead of being painted over.
+  function dropBoxAnnot(B){
+    try{
+      var arr=page.node.Annots(); if(!arr) return;
+      for(var i=arr.size()-1;i>=0;i--){
+        var a=page.doc.context.lookup(arr.get(i)); if(!a || !a.get) continue;
+        var st=a.get(P.PDFName.of('Subtype')), r=a.get(P.PDFName.of('Rect')); if(!r||!st) continue;
+        if(String(st)!=='/Square') continue;
+        var n=r.asArray().map(function(x){ return x.asNumber(); }), x0=Math.min(n[0],n[2]), x1=Math.max(n[0],n[2]), y0=Math.min(n[1],n[3]), y1=Math.max(n[1],n[3]);
+        if(Math.abs(x0-B.x)<4 && Math.abs(x1-(B.x+B.w))<4 && Math.abs(y0-B.y)<4 && Math.abs(y1-(B.y+B.h))<4) arr.remove(i);
+      }
+    }catch(err){}
+  }
+  // A sentence that runs over several lines: re-flow the new wording through the same lines, same size if it fits.
+  function paraEdit(sl, Pa, t, f){
+    var n=Pa.bases.length, size=sl.size, lead=n>1?Pa.bases[0]-Pa.bases[1]:sl.size*1.2;
+    function wrap(sz){ var out=[], cur=''; t.split(' ').forEach(function(wd){ var tt=cur?cur+' '+wd:wd; if(cur && f.widthOfTextAtSize(tt,sz)>Pa.w){ out.push(cur); cur=wd; } else cur=tt; }); out.push(cur); return out; }
+    var lines=wrap(size); while(lines.length>n && size>6){ size-=0.25; lines=wrap(size); }
+    if(window.__ovStats) window.__ovStats.push({k:'nsr', size:size, size0:sl.size});
+    page.drawRectangle({x:Pa.x-0.6, y:Pa.y-0.8, width:Pa.w+1.2, height:Pa.h+1.6, color:C(sl.bg,[1,1,1])});
+    lines.forEach(function(l,i){ page.drawText(l,{x:Pa.x, y:Pa.bases[0]-i*(n>1?lead*size/sl.size:lead), size:size, font:f, color:C(sl.color,[0,0,0])}); });
+  }
+  function boxEdit(e, sl, B, t, fam){
+    var rows=B.rows, g=B.g1, r0=rows[g[0]], f=F[fam], fb=F[fam+'Bold'];
+    var lab=sl.label?ascii(sl.label):'', labX=r0.runs[0].x, size0=r0.size;
+    var lead0=g.length>1?rows[g[0]].base-rows[g[0]+1].base:(g[0]+1<rows.length?rows[g[0]].base-rows[g[0]+1].base:size0*1.22);
+    if(!(lead0>size0*0.9 && lead0<size0*2)) lead0=size0*1.22;
+    var pad=labX-B.x, maxW=(B.x+B.w)-pad-labX;            // same margin on the right as on the left
+    var body=t.indexOf(lab.trim())===0?t.slice(lab.trim().length).replace(/^\s+/,''):t;
+    function wrap(sz){ var lw=f.widthOfTextAtSize(lab,sz), out=[], cur='';
+      body.split(' ').forEach(function(wd){ var tt=cur?cur+' '+wd:wd, room=maxW-(out.length?0:lw); if(cur && f.widthOfTextAtSize(tt,sz)>room){ out.push(cur); cur=wd; } else cur=tt; });
+      out.push(cur); return out; }
+    var size=size0, lines=wrap(size), grow=function(){ return lines.length*lead0*(size/size0)-g.length*lead0; }, free=(B.room||0)+(B.above||0);
+    // full size if the box can grow into free room (under it first, then over it); otherwise smaller until it fits
+    while(grow()>0.5 && grow()>free && size>7.5){ size-=0.25; lines=wrap(size); }
+    while(grow()>0.5 && grow()>free && size>6){ size-=0.25; lines=wrap(size); }
+    dropBoxAnnot(B);
+    var lead=lead0*(size/size0), need=Math.max(0, grow()), down=Math.min(need, B.room||0), up=need-down;
+    if(window.__ovStats) window.__ovStats.push({k:'g1', size:size, size0:size0, lines:lines.length, n0:g.length, down:down, up:up});
+    // "up": the box top and everything down to G1 move up; "down": everything after G1 and the bottom move down
+    B={x:B.x, y:B.y-down, w:B.w, h:B.h+need, lw:B.lw, stroke:B.stroke, top0:B.y+B.h}; var delta=down;
+    rows=rows.map(function(r,i){ return i<=g[g.length-1] ? Object.assign({}, r, {base:r.base+up}) : r; }); r0=rows[g[0]];
+    page.drawRectangle({x:B.x-0.6, y:B.y-0.6, width:B.w+1.2, height:B.h+1.2, color:C(sl.bg,[1,1,1])});
+    page.drawRectangle({x:B.x+B.lw/2, y:B.y+B.lw/2, width:B.w-B.lw, height:B.h-B.lw, borderColor:C(B.stroke,[0.2,0.2,0.2]), borderWidth:B.lw});
+    // When G1 had to get smaller, the other lines in the box go to the same size so the box reads as one.
+    var k=size/size0;
+    function run(r, base){ var sz=r.size*k, x=r.runs.length?r.runs[0].x:0;
+      r.runs.forEach(function(u){ var ft=u.b?fb:f, tx=ascii(u.t); page.drawText(tx.replace(/\s+$/,''),{x:x, y:base, size:sz, font:ft, color:C(u.c,[0,0,0])}); x+=ft.widthOfTextAtSize(tx,sz); }); }
+    rows.forEach(function(r,i){ if(i<g[0]) run(r, r.base); else if(i>g[g.length-1]) run(r, r.base-delta); });
+    lines.forEach(function(l,i){
+      var y=r0.base-i*lead, x=labX;
+      if(i===0 && lab){ page.drawText(lab,{x:x, y:y, size:size, font:f, color:C(sl.labelColor,[0,0,0])}); x+=f.widthOfTextAtSize(lab,size); }
+      page.drawText(l,{x:x, y:y, size:size, font:f, color:C(sl.color,[0,0,0])});
+    });
+  }
+  return await doc.save();
+}
+// The iso PDF with the job's numbers written over the template's placeholders.
+async function isoBytes(){
+  var iso=pkg.iso; if(!iso||!iso.name) throw new Error('no gas iso picked');
+  if(!window.AOGIsos) throw new Error('iso reader not loaded');
+  if(!window.PDFLib) throw new Error('PDF library not loaded');
+  var raw=await AOGIsos.get(iso.name), all=await isoSlots();
+  return overlay(raw, G.isoFill(job.v, all[iso.name]));
+}
+async function viewIso(){
+  setStatus('busy','Filling in the gas iso…',$('pkgStatus'));
+  try{ var b=await isoBytes(); setStatus(null,null,$('pkgStatus')); window.open(URL.createObjectURL(new Blob([b],{type:'application/pdf'})),'_blank'); }
+  catch(e){ setStatus('err', /not found|404/.test(e.message)?'The iso packs aren’t on the hub yet — upload the isos/ folder.':'Couldn’t open the gas iso: '+e.message, $('pkgStatus')); }
+}
+
+async function loadLayouts(){
+  if(pkg.layouts.length) return populateRiser();
+  try{ var r=await fetch((window.AOG_RISER_BASE||'../risers/')+'index.json'); if(!r.ok) throw 0; var idx=await r.json(); pkg.layouts=idx.layouts||[]; }
+  catch(e){ pkg.layouts=[]; }
+  populateRiser();
+}
+function populateRiser(){
+  var sel=$('riserLayout'), v=job.v;
+  if(!pkg.layouts.length){ sel.innerHTML='<option value="">Riser index not found</option>'; $('riserOut').textContent='Upload the risers/ folder (index.json + packs) to the hub.'; return; }
+  var ranked=G.riserRank(pkg.layouts, v);
+  var keep = job.layout && ranked.some(function(r){return r.layout===job.layout;}) ? job.layout : ranked[0].layout;
+  sel.innerHTML = ranked.map(function(r,i){ return '<option value="'+esc(r.layout)+'"'+(r.layout===keep?' selected':'')+'>'+(i===0?'★ ':'')+esc(r.layout)+'</option>'; }).join('');
+  $('riserGround').value = (job.layout ? job.grounding : v.grounding) || 'Rods';
+  riserChanged('init');
+}
+function riserChanged(from){
+  var sel=$('riserLayout'), v=job.v, lay=pkg.layouts.filter(function(l){return l.layout===sel.value;})[0];
+  if(!lay) return;
+  var kws=[]; lay.files.forEach(function(f){ var k=+(/^(\d+)kW/.exec(f)||[])[1]; if(k && kws.indexOf(k)<0) kws.push(k); }); kws.sort(function(a,b){return a-b;});
+  function near(want){ return kws.indexOf(want)>=0 ? want : (kws.filter(function(k){return k>=want;})[0] || kws[kws.length-1]); }
+  var curKw;
+  if(from==='kw' || from==='ground') curKw = near(+$('riserKw').value);
+  else if(from==='init' && job.kwDrawing) curKw = near(+job.kwDrawing);
+  else curKw = near(+v.genKw);
+  $('riserKw').innerHTML = kws.map(function(k){ return '<option value="'+k+'"'+(k===curKw?' selected':'')+'>'+k+' kW</option>'; }).join('');
+  job.layout=sel.value; job.grounding=$('riserGround').value; job.kwDrawing=$('riserKw').value; saveJob();
+  var file=G.riserFile(job.layout, job.kwDrawing, job.grounding), p=G.layoutParts(job.layout), notes=[];
+  if(+job.kwDrawing!==+v.genKw) notes.push('No '+v.genKw+' kW drawing for this layout — showing '+job.kwDrawing+' kW.');
+  notes=notes.concat(G.riserNotes(v, job.layout));
+  if(p.template) notes.push('Pick-list template: '+(p.templateNote||p.template)+'.');
+  var best = sel.selectedIndex===0;
+  $('riserOut').innerHTML = '<span class="mono">'+esc(file)+'.pdf</span><br>'+(best?'Picked by Walkthrough AI from what was heard — confirm the layout. ':'')+esc(notes.join(' '))+'<div id="riserFill"></div>';
+  riserSlots().then(function(all){ var f=G.riserFill(job.v, all[file]);
+    $('riserFill').innerHTML='<div style="margin-top:6px">Writes on the riser: '+esc(f.edits.map(function(e){return e.text;}).join(' · ')||'nothing')+'</div>'+(f.flags.length?'<ul class="flags">'+f.flags.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':''); })
+    .catch(function(){});
+  renderPicks();
+}
+function renderPicks(){
+  var pl=G.pickList(job.v,{layout:job.layout}); pkg.picks=pl;
+  function rows(list){ var order=[]; list.forEach(function(l){ if(order.indexOf(l.section)<0) order.push(l.section); });
+    list=list.slice().sort(function(a,b){ return order.indexOf(a.section)-order.indexOf(b.section); });
+    var sec=''; return list.map(function(l){ var h=''; if(l.section!==sec){ sec=l.section; h='<tr class="sech"><td colspan="3">'+esc(sec)+'</td></tr>'; }
+    return h+'<tr class="'+(l.flag?'flag':'')+'"><td class="q">'+esc(l.qty)+(l.unit?' '+esc(l.unit):'')+'</td><td class="mono" style="white-space:nowrap">'+esc(l.size||'')+'</td><td>'+(l.flag?badge('check'):'')+esc(l.part)+(l.note?'<small>'+esc(l.note)+'</small>':'')+'<small>'+esc(l.src||'')+'</small></td></tr>'; }).join(''); }
+  $('pickOut').innerHTML = (pl.flags.length?'<ul class="flags">'+pl.flags.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>':'')+
+    '<div class="lbl" style="margin-top:4px">⚡ Electrical — '+esc(pl.template||'no template')+'</div><table class="pl">'+rows(pl.electrical)+'</table>'+
+    (pl.gas.length?'<div class="lbl" style="margin-top:12px">🔥 Gas — Gas run template</div><table class="pl">'+rows(pl.gas)+'</table>':'')+
+    (pl.info.length?'<div class="hint"><b>Not on the pick list:</b> '+esc(pl.info.join(' · '))+'</div>':'');
+}
+
+/* ---------- pick sheet: the pick list as a page the shop can pull from (checkbox, qty, size, part, notes) ---------- */
+function pickRows(){
+  var pl=pkg.picks||G.pickList(job.v,{layout:job.layout}), out=[];
+  function add(list, title){ var order=[]; list.forEach(function(l){ if(order.indexOf(l.section)<0) order.push(l.section); });
+    list.slice().sort(function(a,b){ return order.indexOf(a.section)-order.indexOf(b.section); }).forEach(function(l,i,arr){
+      if(!i || arr[i-1].section!==l.section) out.push({head:(title?title+' — ':'')+l.section});
+      out.push({qty:String(l.qty==null?'':l.qty)+(l.unit?' '+l.unit:''), size:l.size||'', part:l.part||'', note:[l.note, l.flag?'CHECK':''].filter(Boolean).join(' · '), flag:!!l.flag}); }); }
+  add(pl.electrical, 'Electrical'); if(pl.gas.length) add(pl.gas, 'Gas');
+  return { rows:out, template:pl.template||'', info:pl.info||[] };
+}
+function pickTitle(){ return 'Pick Sheet - '+(job.v.customer||'job')+(job.v.address?' - '+job.v.address:''); }
+async function pickSheetBytes(){
+  if(!window.PDFLib) throw new Error('PDF library not loaded');
+  var P=PDFLib, doc=await P.PDFDocument.create(), f=await doc.embedFont(P.StandardFonts.Helvetica), fb=await doc.embedFont(P.StandardFonts.HelveticaBold);
+  var W=612, H=792, M=36, y=0, page=null, ps=pickRows(), v=job.v, orange=P.rgb(0.96,0.41,0), grey=P.rgb(0.45,0.45,0.45), line=P.rgb(0.8,0.8,0.8);
+  var COL=[{k:'box',x:M,w:18},{k:'qty',x:M+20,w:62},{k:'size',x:M+84,w:84},{k:'part',x:M+170,w:200},{k:'note',x:M+372,w:W-M-(M+372)}];
+  function fit(t, font, sz, w){ t=ascii(t); var out=[], cur=''; t.split(' ').forEach(function(wd){ var tt=cur?cur+' '+wd:wd; if(cur && font.widthOfTextAtSize(tt,sz)>w){ out.push(cur); cur=wd; } else cur=tt; }); out.push(cur);
+    return out.map(function(l){ while(l && font.widthOfTextAtSize(l,sz)>w) l=l.slice(0,-1); return l; }); }
+  function header(first){
+    page=doc.addPage([W,H]); y=H-M;
+    page.drawText('ALWAYS ON GENERATORS', {x:M, y:y-2, size:9, font:fb, color:orange});
+    page.drawText('PICK SHEET', {x:W-M-fb.widthOfTextAtSize('PICK SHEET',14), y:y-6, size:14, font:fb});
+    y-=22;
+    if(first){
+      var info=[['Customer', v.customer], ['Address', v.address], ['Generator', [v.genBrand, v.genKw?v.genKw+' kW':'', v.fuel==='lp'?'LP':v.fuel==='ng'?'NG':''].filter(Boolean).join(' ')],
+        ['Switch', pkg.sw&&pkg.sw.text], ['Riser', job.layout?G.riserFile(job.layout, job.kwDrawing, job.grounding):''], ['Template', ps.template], ['Date', new Date().toLocaleDateString()]];
+      info.forEach(function(r){ if(!r[1]) return; page.drawText(ascii(r[0]+':'),{x:M,y:y,size:9,font:fb}); fit(r[1],f,9,W-2*M-70).slice(0,2).forEach(function(l,i){ page.drawText(l,{x:M+70,y:y-i*11,size:9,font:f}); if(i) y-=11; }); y-=13; });
+      y-=4;
+    }
+    page.drawRectangle({x:M, y:y-4, width:W-2*M, height:15, color:P.rgb(0.12,0.14,0.2)});
+    [['',COL[0]],['QTY',COL[1]],['SIZE',COL[2]],['PART',COL[3]],['NOTES',COL[4]]].forEach(function(h){ page.drawText(h[0],{x:h[1].x+2,y:y,size:8,font:fb,color:P.rgb(1,1,1)}); });
+    y-=18;
+  }
+  header(true);
+  ps.rows.forEach(function(r){
+    if(r.head){ if(y<M+60) header(false); y-=4; page.drawText(ascii(r.head).toUpperCase(),{x:M,y:y,size:8.5,font:fb,color:orange}); y-=4; page.drawLine({start:{x:M,y:y},end:{x:W-M,y:y},thickness:0.6,color:orange}); y-=11; return; }
+    var parts=fit(r.part,f,9,COL[3].w-4), notes=fit(r.note,f,7.5,COL[4].w-4), sizes=fit(r.size,f,9,COL[2].w-4), n=Math.max(parts.length, sizes.length, Math.ceil(notes.length*0.85), 1), h=n*11+3;
+    if(y-h<M+40) header(false);
+    page.drawRectangle({x:COL[0].x+2,y:y-1,width:9,height:9,borderColor:P.rgb(0.2,0.2,0.2),borderWidth:0.8});
+    page.drawText(ascii(r.qty),{x:COL[1].x+2,y:y,size:9,font:fb});
+    sizes.forEach(function(l,i){ page.drawText(l,{x:COL[2].x+2,y:y-i*11,size:9,font:f}); });
+    parts.forEach(function(l,i){ page.drawText(l,{x:COL[3].x+2,y:y-i*11,size:9,font:f}); });
+    notes.forEach(function(l,i){ page.drawText(l,{x:COL[4].x+2,y:y-i*9,size:7.5,font:f,color:r.flag?P.rgb(0.75,0.1,0.1):grey}); });
+    y-=h; page.drawLine({start:{x:M,y:y+7},end:{x:W-M,y:y+7},thickness:0.4,color:line});
+  });
+  if(ps.info.length){ if(y<M+60) header(false); y-=6; fit('Not on the pick list: '+ps.info.join(' · '),f,8,W-2*M).forEach(function(l){ page.drawText(l,{x:M,y:y,size:8,font:f,color:grey}); y-=10; }); }
+  if(y<M+50) header(false);
+  y-=16; [['Pulled by',M],['Date',M+200],['Checked by',M+330]].forEach(function(s){ page.drawText(s[0]+':',{x:s[1],y:y,size:9,font:fb}); page.drawLine({start:{x:s[1]+fb.widthOfTextAtSize(s[0]+':',9)+4,y:y-2},end:{x:s[1]+(s[0]==='Date'?120:180),y:y-2},thickness:0.6,color:P.rgb(0,0,0)}); });
+  doc.getPages().forEach(function(pg,i,all){ pg.drawText('Walkthrough AI · '+ascii(job.v.customer||'')+' · page '+(i+1)+' of '+all.length,{x:M,y:18,size:7,font:f,color:grey}); });
+  doc.setTitle(ascii(pickTitle()));
+  return await doc.save();
+}
+async function savePickSheet(){ try{ saveBytes(await pickSheetBytes(), ascii(pickTitle()).replace(/[\\/:*?"<>|]/g,'')+'.pdf'); }catch(e){ setStatus('err','Couldn’t make the pick sheet: '+e.message,$('pkgStatus')); } }
+function savePickExcel(){
+  if(!window.XLSX){ var sc=document.createElement('script'); sc.src='../xlsx.full.min.js'; sc.onload=savePickExcel; sc.onerror=function(){ setStatus('err','The Excel library didn’t load — try the PDF.',$('pkgStatus')); }; document.head.appendChild(sc); return; }
+  var ps=pickRows(), v=job.v, aoa=[['Pick Sheet'],['Customer',v.customer||''],['Address',v.address||''],['Generator',[v.genBrand, v.genKw?v.genKw+' kW':''].filter(Boolean).join(' ')],['Template',ps.template],[],['Pulled','Qty','Size','Part','Notes']];
+  ps.rows.forEach(function(r){ aoa.push(r.head?['',r.head]:['',r.qty,r.size,r.part,r.note]); });
+  var ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[{wch:7},{wch:14},{wch:16},{wch:44},{wch:50}];
+  var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Pick sheet');
+  XLSX.writeFile(wb, ascii(pickTitle()).replace(/[\\/:*?"<>|]/g,'')+'.xlsx');
+}
+
+/* Load calc: run the hub's own calculator in a hidden frame (it never saves from here). */
+function runLoadCalc(){
+  var fr=$('lcFrame'); pkg.lc=null;
+  $('lcOut').innerHTML='<div class="status"><span class="spin"></span><span>Running the load calculator…</span></div>';
+  fr.onload=function(){
+    setTimeout(function(){
+      try{
+        var w=fr.contentWindow, d=fr.contentDocument;
+        if(!w.AOGFill) throw new Error('fill helper missing');
+        var missed=w.AOGFill.apply(d, G.opsLoadCalc(job.v, job.loads));
+        if(typeof w.calc==='function') w.calc();
+        var t=function(id){ var e=d.getElementById(id); return e?(e.textContent||'').trim():''; };
+        var read=function(){ return { gen:t('s_gen'), dem:t('s_dem'), amps:t('s_amps'), svc:t('s_svc'), neut:t('s_neut'), feed:t('s_feed'), nwire:t('s_nwire'), egc:t('s_egc'), gec:t('s_gec') }; };
+        pkg.lc=read(); pkg.lc.missed=missed.length;
+        var num=function(id){ var e=d.getElementById(id); return e?(+e.value||0):0; }, chk=function(id){ var e=d.getElementById(id); return !!(e&&e.checked); };
+        var row=function(name, qty, va, gas){ return qty ? (qty>1?qty+'× ':'')+name+' '+(gas?'gas':va.toLocaleString()+' VA') : ''; };
+        pkg.lc.std=[ row('Water heater', d.getElementById('qty_wh')?num('qty_wh'):1, num('va_wh'), chk('gas_wh')),
+                     row('Range', num('qty_range_1'), num('va_range_1'), chk('gas_range_1')),
+                     row('Dryer', d.getElementById('qty_dry1')?num('qty_dry1'):1, num('va_dry1'), chk('gas_dry1')) ].filter(Boolean);
+        // Is anything load-managed? Then there are two sheets: as filled (managed) and everything back on (unmanaged).
+        var mgd=[].slice.call(d.querySelectorAll('input[type=checkbox][id^="mgd_"],input[type=checkbox][id^="xmgd_"]')).filter(function(c){ return c.checked; });
+        pkg.lc.managed=mgd.length>0; pkg.lcU=null; pkg.lcPdf=[];
+        renderLC();
+        lcPdfs(w, d, mgd, read);
+      }catch(e){ $('lcOut').innerHTML='<div class="err">Couldn’t run the load calculator here ('+esc(e.message)+'). Use “Load Calc” below to open it filled in.</div>'; }
+    }, 500);
+  };
+  fr.src='../load-calcs/?genpack=preview&t='+Date.now();
+}
+/* The Load Calc's own report as PDFs: the managed sheet (as filled) and the unmanaged sheet (every Managed box off). */
+// Copy the iframe's ArrayBuffer into this page's realm (pdf-lib checks instanceof).
+function lcBytes(r){ return { name:r.name, managed:r.managed, bytes:Uint8Array.from(new Uint8Array(r.bytes)) }; }
+/* Automatic load management. Nothing said about managed loads, a generator size on the contract, and
+   the whole house needs more than that: shed the air conditioners first (biggest first), then the next
+   biggest sheddable loads, one at a time, re-running the calc after each, until it fits. Essential loads
+   (fridge, freezer, well, septic, lift, elevator, lights…) are never picked. */
+var SHED_APPL = ['car','wh','htub','jac','comp','dehum','golf','irr','fpump','mini','wine'];
+function genKwOf(t){ var m=/(\d+(?:\.\d+)?)\s*KW/i.exec(String(t||'')); return m?+m[1]:0; }
+function autoShed(w, d, read, targetKw){
+  var gv=function(id){ try{ return w.gv?(+w.gv(id)||0):(+((d.getElementById(id)||{}).value)||0); }catch(e){ return 0; } };
+  var el=function(id){ return d.getElementById(id); }, chk=function(id){ var e=el(id); return !!(e&&e.checked); };
+  var ac=[], other=[];
+  for(var i=1;i<=4;i++){ var va=gv('cu'+i)+gv('sh'+i); if(el('mgd_ahu'+i) && va>0) ac.push({ id:'mgd_ahu'+i, name:'AC '+i, va:va }); }
+  ac.sort(function(a,b){ return b.va-a.va; });
+  SHED_APPL.forEach(function(a){ var q=el('qty_'+a)?gv('qty_'+a):0; if(q>0 && el('mgd_'+a) && !(a==='wh'&&chk('gas_wh'))) other.push({ id:'mgd_'+a, name:({car:'EV charger',wh:'Water heater',htub:'Hot tub',jac:'Jacuzzi tub',comp:'Compressor',dehum:'Dehumidifier',golf:'Golf cart',irr:'Irrigation',fpump:'Fountain pump',mini:'Mini-split',wine:'Wine cooler'})[a], va:gv('va_'+a)*q }); });
+  if(chk('has_pool') && el('mgd_pool')) other.push({ id:'mgd_pool', name:'Pool equipment', va:5000, pool:true });
+  [].slice.call(d.querySelectorAll('input[id^="mgd_dry"],input[id^="mgd_range_"],input[id^="mgd_cooktop_"],input[id^="mgd_oven_"]')).forEach(function(c){
+    var k=c.id.slice(4); if(chk('gas_'+k)) return; var q=el('qty_'+k)?gv('qty_'+k):1; if(q>0) other.push({ id:c.id, name:({dry:'Dryer',range:'Range',cooktop:'Cooktop',oven:'Wall oven'})[k.replace(/_?\d+$/,'')]||k, va:gv('va_'+k)*q }); });
+  [].slice.call(d.querySelectorAll('input[id^="xmgd_"]')).forEach(function(c){ var n=c.id.slice(5); if(chk('xgas_'+n)) return; other.push({ id:c.id, name:(el('xname_'+n)||{}).value||'Load', va:gv('xva_'+n)*(gv('xqty_'+n)||1) }); });
+  other=other.filter(function(o){ return o.va>0; }).sort(function(a,b){ return b.va-a.va; });
+  var shed=[], kw=genKwOf(read().gen);
+  ac.concat(other).some(function(c){
+    if(kw && kw<=targetKw) return true;
+    var e=el(c.id); if(!e) return false;
+    e.checked=true; if(c.pool && typeof w.setPoolManaged==='function') w.setPoolManaged(true); else if(typeof w.calc==='function') w.calc();
+    shed.push(c.name+' ('+Math.round(c.va).toLocaleString()+' VA)'); kw=genKwOf(read().gen);
+    return false;
+  });
+  return { shed:shed, kw:kw, fits: kw && kw<=targetKw };
+}
+async function lcPdfs(w, d, mgd, read){
+  pkg.lc.autoShed=null;
+  var target=+job.v.genKw||0;
+  if(!mgd.length && target && genKwOf(pkg.lc.gen)>target){
+    var r=autoShed(w, d, read, target);
+    if(r.shed.length){
+      pkg.lc.unmanagedGen=pkg.lc.gen; var keep={missed:pkg.lc.missed, std:pkg.lc.std};
+      pkg.lc=read(); pkg.lc.missed=keep.missed; pkg.lc.std=keep.std; pkg.lc.managed=true; pkg.lc.autoShed=r;
+      mgd=[].slice.call(d.querySelectorAll('input[type=checkbox][id^="mgd_"],input[type=checkbox][id^="xmgd_"]')).filter(function(c){ return c.checked; });
+      renderLC();
+    }
+  }
+  if(typeof w.aogPdfBytes!=='function'){ $('lcPdfOut').innerHTML='<div class="hint">This Load Calc version can’t hand its PDF to Walkthrough AI — use “Open the full Load Calc” and ⎙ PDF.</div>'; return; }
+  $('lcPdfOut').innerHTML='<div class="status"><span class="spin"></span><span>Making the load calc PDF'+(mgd.length?'s (managed and unmanaged)':'')+'…</span></div>';
+  try{
+    if(mgd.length){
+      pkg.lcPdf.push(lcBytes(await w.aogPdfBytes()));
+      mgd.forEach(function(c){ c.checked=false; });
+      if(typeof w.setPoolManaged==='function') w.setPoolManaged(false); else if(typeof w.calc==='function') w.calc();
+      pkg.lcU=read(); renderLC();
+      $('lcPdfOut').innerHTML='<div class="status"><span class="spin"></span><span>Making the unmanaged load calc PDF…</span></div>';
+    }
+    pkg.lcPdf.push(lcBytes(await w.aogPdfBytes()));
+    renderLcPdfs();
+  }catch(e){ $('lcPdfOut').innerHTML='<div class="err">Couldn’t make the load calc PDF here ('+esc(e.message)+'). Use “Open the full Load Calc” and ⎙ PDF.</div>'; }
+}
+function renderLcPdfs(){
+  var P=pkg.lcPdf||[];
+  $('lcPdfOut').innerHTML = P.map(function(f,i){ return '<button class="btn secondary small" style="margin:6px 6px 0 0" onclick="saveLcPdf('+i+')">⎙ '+(f.managed?'Managed':'Unmanaged')+' load calc PDF</button>'; }).join('')+
+    (P.length===1 && !P[0].managed ? '<div class="hint">The whole house fits the generator on the contract'+(+job.v.genKw?'':' (no size given yet)')+', so there’s one sheet (unmanaged). To shed loads anyway, name them on the summary (Managed loads).</div>' : '')+
+    '<div class="hint">'+(P.length>1?'Both are':'It’s')+' also added to the package PDF.</div>';
+}
+function saveLcPdf(i){
+  var f=pkg.lcPdf[i]; if(!f) return;
+  var blob=new Blob([f.bytes],{type:'application/pdf'}), file=null;
+  try{ file=new File([blob], f.name, {type:'application/pdf'}); }catch(e){}
+  if(file && navigator.canShare && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare({files:[file]})){ navigator.share({files:[file], title:'AOG Load Calculation'}).catch(function(){}); return; }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=f.name; document.body.appendChild(a); a.click(); a.remove();
+}
+function renderLC(){
+  var lc=pkg.lc, v=job.v, minKw=+(/(\d+)\s*KW/i.exec(lc.gen)||[])[1]||0;
+  // What the calculator ran on its own defaults because the walk-through didn't give it.
+  var dflt=[]; if(isBlank(v.sqft)) dflt.push('house sq ft (3,000)'); if(isBlank(v.ahu1)) dflt.push('AHU tonnage / strip heat (one 3 ton, 8 kW)');
+  var warn = minKw && +v.genKw && +v.genKw < minKw;
+  var h='<div class="lcres">'+[['Min. generator',lc.gen],['Demand VA',lc.dem],['Amps',lc.amps],['Service',lc.svc+' A'],['Feeder',lc.feed],['Neutral',lc.nwire],['EGC',lc.egc],['GEC',lc.gec]]
+    .map(function(x){ return '<div><span>'+esc(x[0])+'</span><b>'+esc(x[1]||'—')+'</b></div>'; }).join('')+'</div>';
+  if(dflt.length) h+='<div class="gate" style="margin-top:10px">Ran on the calculator\'s defaults for: '+esc(dflt.join(', '))+'. Add them on the summary (or read the panel schedules and nameplates with AI) before trusting the minimum.</div>';
+  if(lc.autoShed) h+='<div class="'+(lc.autoShed.fits?'hint':'err')+'" style="margin-top:8px"><b>Load management picked for you</b> to fit the '+esc(v.genKw)+' kW on the contract: '+esc(lc.autoShed.shed.join(' → '))+'. '+
+    (lc.autoShed.fits?'Check that many load-shed modules are on the estimate.':'Even with all of these shed it still needs '+esc(lc.gen)+' — the generator is too small.')+'</div>';
+  else if(!lc.managed && !(+v.genKw)) h+='<div class="hint" style="margin-top:8px">No generator size on the contract yet, so no managed sheet — add the kW on the summary and the managed sheet sheds the AC first, then the next biggest loads, until it fits.</div>';
+  if(pkg.lcU) h+='<div class="hint" style="margin-top:8px"><b>Managed</b> (load shed on): '+esc(lc.gen)+' · '+esc(lc.dem)+' VA &nbsp;|&nbsp; <b>Unmanaged</b> (everything on): '+esc(pkg.lcU.gen)+' · '+esc(pkg.lcU.dem)+' VA</div>';
+  if(warn) h+= dflt.length ? '<div class="hint">Contract is '+esc(v.genKw)+' kW vs. '+esc(lc.gen)+' on defaults — recheck once the real loads are in.</div>'
+                           : '<div class="err">Contract generator is '+esc(v.genKw)+' kW but the load calc minimum is '+esc(lc.gen)+'. Check the managed loads or the contract.</div>';
+  if(minKw && isBlank(v.genKw)) h+='<div class="gate" style="margin-top:10px">No generator size on the contract yet — the load calc says <b>'+esc(lc.gen)+'</b> minimum.</div>';
+  if(lc.std && lc.std.length){
+    var told=[v.waterHeater?'water heater':'', v.range?'range':'', v.dryer?'dryer':''].filter(Boolean), guess=['water heater','range','dryer'].filter(function(x){ return told.indexOf(x)<0; });
+    h+='<div class="hint"><b>Standard house loads in the calc:</b> '+esc(lc.std.join(' · '))+(guess.length?' — <span style="color:#F59E0B">'+esc(guess.join(', '))+' not said on the walk-through, so the calculator\'s default (electric) was used. Set gas or electric on the summary.</span>':'')+'</div>';
+  }
+  var L=job.loads||[];
+  h+= L.length ? '<div class="hint"><b>'+L.length+' load'+(L.length>1?'s':'')+' from panel schedules / nameplates went in:</b> '+esc(L.map(function(x){ return (x.qty>1?x.qty+'× ':'')+(x.name||x.type)+(x.gas?' (gas)':x.va?' '+Math.round(x.va).toLocaleString()+' VA':'')+(x.managed?' (managed)':''); }).join(' · '))+'</div>'
+               : '<div class="hint">No panel-schedule or nameplate loads were read — the calculator used its standard house loads. Snap the panel schedule and big-load nameplates and run Read again to fill them in.</div>';
+  if(lc.missed) h+='<div class="hint">'+lc.missed+' item'+(lc.missed>1?'s':'')+' couldn’t be placed in the calculator — check them when you open it.</div>';
+  h+='<button class="btn" style="margin-top:10px" onclick="sendTo(\'load-calcs\')">🧮 Open the full Load Calc filled in</button>';
+  h+='<div class="hint">Default appliance ratings from the calculator unless nameplates were read. Elevators and breaker-based cooking ratings run high — fix them from nameplates in the Load Calc.</div>';
+  $('lcOut').innerHTML=h+'<div id="lcPdfOut"></div>';
+  if(pkg.lcPdf && pkg.lcPdf.length && (!pkg.lc.managed || pkg.lcPdf.length>1)) renderLcPdfs();
+}
+
+/* ---------- send to a hub form ---------- */
+var FORM_KEYS = { 'site-visit':'aog_permitting_info_v1', 'pre-checklist':'aog-autosave', 'gas-install':'aog_gas_install_v1', 'elect-install':'aog_elec_form_v1', 'load-calcs':'aog_loadcalc_autosave_v1' };
+var FORM_NAMES = { 'site-visit':'Site Visit', 'pre-checklist':'Pre-Install Checklist', 'gas-install':'Gas Installation', 'elect-install':'Electrical Installation', 'load-calcs':'Load Calculation' };
+function opsFor(target){
+  var ctx={layout:job.layout, checks:pkg.checks};
+  return { 'site-visit':G.opsSiteVisit, 'pre-checklist':G.opsPreChecklist, 'gas-install':G.opsGasInstall, 'elect-install':G.opsElectInstall, 'load-calcs':function(v){ return G.opsLoadCalc(v, job.loads); } }[target](job.v, ctx);
+}
+function sendTo(target){
+  if(!job.confirmed){ setStatus('err','Confirm the summary first.',$('pkgStatus')); return; }
+  confirmBox('Open the '+FORM_NAMES[target]+' filled in for '+(job.v.customer||'this job')+'? It replaces the '+FORM_NAMES[target]+' draft saved on this device.', 'FILL '+FORM_NAMES[target].toUpperCase(), 'Fill it').then(function(ok){
+    if(!ok) return;
+    try{
+      localStorage.removeItem(FORM_KEYS[target]);
+      localStorage.setItem('aog_genpack_fill', JSON.stringify({ target:target, ts:Date.now(), job:(job.v.customer||'')+(job.v.address?' · '+job.v.address:''), ops:opsFor(target) }));
+    }catch(e){ setStatus('err','Couldn’t hand off to the form (storage full?).',$('pkgStatus')); return; }
+    location.href='../'+target+'/';
+  });
+}
+
+/* Every form at once: each one fills itself the next time it's opened (today), no trip through each. */
+// Resolves true once the forms are filled and the paperwork PDFs printed; false if cancelled.
+function fillAll(forPackage){
+  if(!job.confirmed){ setStatus('err','Confirm the summary first.',$('pkgStatus')); return Promise.resolve(false); }
+  var targets=['site-visit','pre-checklist'].concat(job.v.fuel?['gas-install']:[]).concat(['elect-install','load-calcs']);
+  var names=targets.map(function(t){ return FORM_NAMES[t]; });
+  return confirmBox((forPackage?'The package needs the paperwork first. ':'')+'Fill '+names.join(', ')+' for '+(job.v.customer||'this job')+'? Each one replaces that form’s draft saved on this device. They fill themselves when you open them.', '⚡ FILL ALL FORMS', forPackage?'Fill all, then build':'Fill all').then(function(ok){
+    if(!ok) return false;
+    var forms={};
+    try{
+      targets.forEach(function(t){ forms[t]=opsFor(t); });
+      targets.forEach(function(t){ localStorage.removeItem(FORM_KEYS[t]); });
+      localStorage.setItem('aog_genpack_fill_all', JSON.stringify({ ts:Date.now(), job:(job.v.customer||'')+(job.v.address?' · '+job.v.address:''), forms:forms }));
+    }catch(e){ setStatus('err','Couldn’t hand off to the forms (storage full?).',$('pkgStatus')); return false; }
+    $('fillAllOut').innerHTML='<div class="hint" style="color:#22c55e"><b>✓ '+targets.length+' forms are filled</b> — open any of them (today) and it’s ready to check: '+
+      targets.map(function(t){ return '<a href="../'+t+'/">'+esc(FORM_NAMES[t])+'</a>'; }).join(' · ')+'</div>';
+    pkg.filledFor=jobStamp();
+    return printForms().then(function(){ return true; });
+  });
+}
+function jobStamp(){ return JSON.stringify([job.confirmedAt, job.v]); }
+
+/* Print the paperwork: each form opens in a hidden frame (filling itself from "Fill all"), its own
+   PDF button is pressed, and the PDF it would have downloaded is kept here instead — the same file
+   the form makes. Estimate (this device's), Site Visit, Pre-Checklist and Gas Install (gas jobs). */
+var PRINT_FN = { 'estimate':'saveFillablePdf', 'site-visit':'saveFillablePdf', 'pre-checklist':'saveEditablePdf', 'gas-install':'saveFillablePdf' };
+var PRINT_NAME = { 'estimate':'Estimate', 'site-visit':'Site Visit', 'pre-checklist':'Pre-Install Checklist', 'gas-install':'Gas Installation' };
+async function formPdf(target){
+  var fr=$('fmFrame');
+  await new Promise(function(res,rej){ fr.onload=res; fr.src='../'+target+'/?t='+Date.now(); setTimeout(function(){ rej(new Error('didn’t open')); },25000); });
+  var w=fr.contentWindow, d=fr.contentDocument, t0=Date.now();
+  if(target!=='estimate'){ while(!w.__genpackFilled && Date.now()-t0<8000) await sleep(250); }
+  await sleep(1200);                                                        // its own restore and autosave settle
+  var caps=[], names=[];
+  try{
+    var oc=w.URL.createObjectURL.bind(w.URL);
+    w.URL.createObjectURL=function(b){ if(b && (/pdf/.test(b.type||'') || b.size>2000)) caps.push(b); return oc(b); };
+    var A=w.HTMLAnchorElement.prototype, oclick=A.click;
+    A.click=function(){ if(this.hasAttribute('download') || /^blob:/.test(this.href||'')){ names.push(this.getAttribute('download')||''); return; } return oclick.call(this); };
+    d.addEventListener('click', function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[download]'); if(a){ names.push(a.getAttribute('download')||''); e.preventDefault(); } }, true);
+    try{ Object.defineProperty(w.navigator,'canShare',{configurable:true,value:function(){ return false; }}); Object.defineProperty(w.navigator,'share',{configurable:true,value:undefined}); }catch(e){}
+    w.open=function(){ return null; }; w.alert=function(){}; w.confirm=function(){ return true; }; w.prompt=function(m,dv){ return dv||''; };
+    w.AOGConfirm=function(){ return Promise.resolve(true); };
+  }catch(e){}
+  var fn=w[PRINT_FN[target]]; if(typeof fn!=='function') throw new Error('no PDF button');
+  try{ await fn.call(w); }catch(e){}
+  var t1=Date.now(); while(!caps.length && Date.now()-t1<40000) await sleep(300);
+  if(!caps.length) throw new Error('no PDF came out');
+  var blob=caps[caps.length-1], buf=await blob.arrayBuffer();
+  return { target:target, name:(names[names.length-1]||PRINT_NAME[target]+' - '+(job.v.customer||'job')+'.pdf'), bytes:Uint8Array.from(new Uint8Array(buf)) };
+}
+async function printForms(){
+  var list=(job.estFrom && /this device/.test(job.estFrom) ? ['estimate'] : []).concat(['site-visit','pre-checklist']).concat(job.v.fuel?['gas-install']:[]);
+  pkg.formPdfs=[]; var out=$('formPdfOut'), bad=[];
+  for(var i=0;i<list.length;i++){
+    out.innerHTML='<div class="status"><span class="spin"></span><span>Printing '+esc(PRINT_NAME[list[i]])+' ('+(i+1)+' of '+list.length+')…</span></div>';
+    try{ pkg.formPdfs.push(await formPdf(list[i])); }catch(e){ bad.push(PRINT_NAME[list[i]]+' ('+e.message+')'); }
+  }
+  try{ $('fmFrame').src='about:blank'; }catch(e){}
+  out.innerHTML=(pkg.formPdfs.length?'<div class="lbl" style="margin-top:10px">🖨 Paperwork PDFs</div>':'')+
+    pkg.formPdfs.map(function(f,i){ return '<button class="btn secondary small" style="margin:6px 6px 0 0" onclick="saveFormPdf('+i+')">⎙ '+esc(PRINT_NAME[f.target])+'</button>'; }).join('')+
+    (bad.length?'<div class="err" style="margin-top:6px">Couldn’t print: '+esc(bad.join('; '))+' — open that form and use its own PDF button.</div>':'')+
+    (pkg.formPdfs.length?'<div class="hint">They’re also in the package PDF, in this order, ahead of the load calcs, riser and iso.</div>':'');
+}
+function saveFormPdf(i){ var f=pkg.formPdfs[i]; if(!f) return; saveBytes(f.bytes, f.name); }
+function saveBytes(bytes, name){
+  var blob=new Blob([bytes],{type:'application/pdf'}), file=null;
+  try{ file=new File([blob], name, {type:'application/pdf'}); }catch(e){}
+  if(file && navigator.canShare && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && navigator.canShare({files:[file]})){ navigator.share({files:[file], title:name}).catch(function(){}); return; }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- riser PDF ---------- */
+var _riserSlots=null;
+function riserSlots(){ if(!_riserSlots) _riserSlots=fetch('../risers/slots.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).catch(function(e){ _riserSlots=null; throw e; }); return _riserSlots; }
+// The riser with the address, the ASE wording and the sheet's generator-run sizes written on it.
+async function riserBytes(){
+  if(!window.AOGRisers) throw new Error('riser reader not loaded');
+  var name=G.riserFile(job.layout, job.kwDrawing, job.grounding), raw=await AOGRisers.get(name);
+  if(!window.PDFLib) return raw;
+  var all=await riserSlots().catch(function(){ return {}; });
+  return overlay(raw, G.riserFill(job.v, all[name]));
+}
+async function viewRiser(){
+  setStatus('busy','Opening the riser…',$('pkgStatus'));
+  try{ var b=await riserBytes(); var url=URL.createObjectURL(new Blob([b],{type:'application/pdf'})); setStatus(null,null,$('pkgStatus')); window.open(url,'_blank'); }
+  catch(e){ setStatus('err', /not found|404|No riser/.test(e.message) ? 'That riser pack isn’t on the hub yet — upload Eric’s risers/ folder.' : 'Couldn’t open the riser: '+e.message, $('pkgStatus')); }
+}
+
+/* ---------- package PDF ---------- */
+function ascii(s){ return String(s==null?'':s).replace(/[→]/g,'->').replace(/[✓]/g,'OK').replace(/[·•]/g,'-').replace(/[—–]/g,'-').replace(/[“”″]/g,'"').replace(/[‘’′]/g,"'").replace(/×/g,'x').replace(/≥/g,'>=').replace(/[^\x20-\x7E\xA0-\xFF]/g,''); }
+function summaryText(){
+  var v=job.v, L=[];
+  L.push('WALKTHROUGH AI - '+(v.customer||'')+' - '+(v.address||''));
+  L.push('Jurisdiction: '+(v.jurisdiction||'-')+'   Confirmed: '+new Date(job.confirmedAt||Date.now()).toLocaleString());
+  var si=G.sheetInfo(); if(si) L.push('Template sheet: '+si.source+' (converted '+si.built+', '+si.sha1+')');
+  if(job.prop){ var pf=job.prop.f, pr=job.prop.sb&&job.prop.sb.row;
+    L.push('Property Lookup: '+[pf.jurisdiction, pf.zoning&&'zoning '+pf.zoning, pf.floodZone&&'flood '+pf.floodZone+(pf.bfe!=null?' BFE '+pf.bfe:''), pf.wind&&'wind '+pf.wind+' mph', pf.parcel&&'parcel '+pf.parcel].filter(Boolean).join(', '));
+    if(pr) L.push('  Required setbacks: front '+(pr.front==null?'-':pr.front)+' ft, side '+(pr.side==null?'-':pr.side)+' ft, rear '+(pr.rear==null?'-':pr.rear)+' ft');
+    (job.prop.sb&&job.prop.sb.rules||[]).forEach(function(g){ L.push('  '+g.cite); }); }
+  L.push(''); L.push('SUMMARY');
+  G.FIELDS.forEach(function(f){ if(!isBlank(v[f.key])) L.push('  '+f.label+': '+v[f.key]+(job.src[f.key]==='ai'?'  [AI read]':'')); });
+  L.push(''); L.push('LOAD CALC');
+  if(pkg.lc) L.push('  Min gen '+pkg.lc.gen+' | demand '+pkg.lc.dem+' VA | '+pkg.lc.amps+' A | feeder '+pkg.lc.feed+' | neutral '+pkg.lc.nwire+' | EGC '+pkg.lc.egc+' | GEC '+pkg.lc.gec); else L.push('  (not run)');
+  L.push(''); L.push('SWITCHES: '+pkg.sw.text);
+  L.push('GENERATOR WIRE: '+pkg.wire.text);
+  var btu=G.fullLoadBtu(v); if(btu) L.push('FULL-LOAD: '+btu.toLocaleString()+' Btu/hr');
+  L.push(''); L.push('CODE CHECKS');
+  pkg.checks.filter(function(c){return c.result!=='info';}).forEach(function(c){ L.push('  ['+c.result.toUpperCase()+'] '+c.area+': '+c.rule+(c.found?' - '+c.found:'')+' (row '+c.row+')'); });
+  L.push(''); L.push('RISER: '+(job.layout?G.riserFile(job.layout, job.kwDrawing, job.grounding):'not picked'));
+  L.push(''); L.push('PICK LIST - ELECTRICAL');
+  function pl(l){ return '  '+l.qty+(l.unit?' '+l.unit:'')+'  '+(l.size?l.size+'  ':'')+l.part+(l.flag?'  [CHECK]':''); }
+  (pkg.picks?pkg.picks.electrical:[]).forEach(function(l){ L.push(pl(l)); });
+  if(pkg.picks && pkg.picks.gas.length){ L.push(''); L.push('PICK LIST - GAS'); pkg.picks.gas.forEach(function(l){ L.push(pl(l)); }); }
+  L.push(''); L.push('GAS ISO: '+(pkg.iso&&pkg.iso.name||'-')+(pkg.iso&&pkg.iso.notes.length?' - '+pkg.iso.notes.join(' '):''));
+  (pkg.gas&&pkg.gas.legs||[]).forEach(function(lg){ L.push('  '+lg.leg+': '+(lg.size||'?')+' ('+lg.ft+' ft)'); });
+  var fl=summaryFlags(); if(fl.length){ L.push(''); L.push('FLAGS'); fl.forEach(function(f){ L.push('  - '+f.t); }); }
+  return L.join('\n');
+}
+function copySummary(){ var t=ascii(summaryText()); if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ setStatus('info','Summary copied.',$('pkgStatus')); setTimeout(function(){setStatus(null,null,$('pkgStatus'));},1600); }); }
+/* The job summary as laid-out pages (the package's first pages): job and property, generator / switch / wire /
+   load calc, what was heard grouped like the summary screen, notes, code checks as a table, riser and gas, flags. */
+async function summaryPages(doc, f, fb){
+  var P=PDFLib, W=612, H=792, M=36, y=0, page=null, v=job.v;
+  var C={ orange:P.rgb(0.96,0.41,0), ink:P.rgb(0.1,0.1,0.12), grey:P.rgb(0.42,0.42,0.45), line:P.rgb(0.82,0.82,0.84), red:P.rgb(0.75,0.1,0.1), green:P.rgb(0.1,0.55,0.25), amber:P.rgb(0.8,0.5,0), blue:P.rgb(0.15,0.4,0.85) };
+  function wrap(t, font, sz, w){ t=ascii(t); var out=[], cur=''; t.split(' ').forEach(function(wd){ var tt=cur?cur+' '+wd:wd; if(cur && font.widthOfTextAtSize(tt,sz)>w){ out.push(cur); cur=wd; } else cur=tt; }); out.push(cur); return out; }
+  function newPage(){ page=doc.addPage([W,H]); y=H-M;
+    page.drawText('ALWAYS ON GENERATORS', {x:M, y:y-2, size:9, font:fb, color:C.orange});
+    var t='JOB PACKAGE'; page.drawText(t, {x:W-M-fb.widthOfTextAtSize(t,14), y:y-6, size:14, font:fb, color:C.ink}); y-=24; }
+  function need(h){ if(y-h<M+20) newPage(); }
+  function section(t){ need(40); y-=6; page.drawText(ascii(t).toUpperCase(),{x:M,y:y,size:9.5,font:fb,color:C.orange}); y-=4; page.drawLine({start:{x:M,y:y},end:{x:W-M,y:y},thickness:0.7,color:C.orange}); y-=13; }
+  function para(t, opt){ opt=opt||{}; var sz=opt.size||9, font=opt.bold?fb:f; wrap(t,font,sz,W-2*M-(opt.indent||0)).forEach(function(l){ need(sz+3); page.drawText(l,{x:M+(opt.indent||0),y:y,size:sz,font:font,color:opt.color||C.ink}); y-=sz+3; }); }
+  // label / value pairs in two columns
+  function grid(pairs){
+    var colW=(W-2*M-16)/2, lw=104;
+    for(var i=0;i<pairs.length;i+=2){
+      var rowH=0, cells=[pairs[i], pairs[i+1]].map(function(p,ci){ if(!p) return null; var vl=wrap(p[1],f,8.5,colW-lw-4); rowH=Math.max(rowH, vl.length*10.5); return {p:p, vl:vl, x:M+ci*(colW+16)}; });
+      need(rowH+3);
+      cells.forEach(function(c){ if(!c) return;
+        page.drawText(ascii(c.p[0]),{x:c.x,y:y,size:8,font:f,color:C.grey});
+        c.vl.forEach(function(l,k){ page.drawText(l,{x:c.x+lw,y:y-k*10.5,size:8.5,font:c.p[2]?fb:f,color:c.p[3]||C.ink}); });
+        if(c.p[4]){ var tx=c.x+lw+f.widthOfTextAtSize(c.vl[0],8.5)+4; page.drawText(c.p[4],{x:tx,y:y,size:6.5,font:fb,color:C.blue}); } });
+      y-=rowH+3;
+    }
+  }
+  newPage();
+  // title block
+  page.drawText(ascii(v.customer||'Customer'),{x:M,y:y,size:16,font:fb,color:C.ink}); y-=18;
+  page.drawText(ascii([v.address, v.jurisdiction].filter(Boolean).join('  ·  ')),{x:M,y:y,size:10,font:f,color:C.ink}); y-=13;
+  var si=G.sheetInfo();
+  page.drawText(ascii('Confirmed '+new Date(job.confirmedAt||Date.now()).toLocaleString()+(si?'  ·  template sheet '+si.source+' ('+si.built+')':'')),{x:M,y:y,size:7.5,font:f,color:C.grey}); y-=10;
+  // property
+  if(job.prop){ var pf=job.prop.f, sb=job.prop.sb, pr=sb&&sb.row;
+    section('Property');
+    grid([['Jurisdiction',pf.jurisdiction+(job.prop.postal?' (from mailing address)':'')],['Zoning',pf.zoning||'-'],['Flood',(pf.floodZone||'-')+(pf.bfe!=null?'  BFE '+pf.bfe:'')],['Wind',pf.wind?pf.wind+' mph':'-'],
+      ['Parcel',pf.parcel||'-'],['Sq ft',pf.sqft?Number(pf.sqft).toLocaleString():'-']].concat(pr?[['Setbacks','front '+(pr.front==null?'-':pr.front+' ft')+'  ·  side '+(pr.side==null?'-':pr.side+' ft')+'  ·  rear '+(pr.rear==null?'-':pr.rear+' ft')]]:[]));
+    if(sb && sb.rules.length){ para((sb.reach==='gen'?'Generator rules':'Equipment rules (no generator rule)')+' - '+sb.name+':',{size:8,bold:true}); sb.rules.forEach(function(g){ para('- '+g.cite,{size:8,indent:8,color:C.grey}); }); }
+  }
+  // generator & electrical
+  section('Generator & electrical');
+  var lc=pkg.lc;
+  grid([['Generator',[v.genBrand, v.genKw?v.genKw+' kW':'', v.cooling?v.cooling+'-cooled':'', v.fuel==='lp'?'LP':v.fuel==='ng'?'Natural gas':''].filter(Boolean).join(' ')||'-',true],
+    ['Full load',G.fullLoadBtu(v)?G.fullLoadBtu(v).toLocaleString()+' Btu/hr':'-'],
+    ['Switch',pkg.sw?pkg.sw.text:'-'],['Generator wire',pkg.wire?pkg.wire.text:'-'],
+    ['Load calc min',lc?lc.gen+(pkg.lcU?'  (unmanaged '+pkg.lcU.gen+')':''):'not run',true],['Demand',lc?lc.dem+' VA  ·  '+lc.amps+' A':'-'],
+    ['Feeder / neutral',lc?lc.feed+'  /  '+lc.nwire:'-'],['EGC / GEC',lc?lc.egc+'  /  '+lc.gec:'-']].concat(lc&&lc.autoShed?[['Load shed',lc.autoShed.shed.join(', ')]]:[]));
+  // what was heard, grouped like the summary screen
+  section('Job details');
+  var groups={}, order=[]; G.FIELDS.forEach(function(fl){ if(fl.key==='notes' || isBlank(v[fl.key])) return; if(!groups[fl.group]){ groups[fl.group]=[]; order.push(fl.group); } groups[fl.group].push(fl); });
+  order.forEach(function(gname){ need(24); page.drawText(ascii(gname),{x:M,y:y,size:8.5,font:fb,color:C.ink}); y-=12;
+    grid(groups[gname].map(function(fl){ var val=v[fl.key]; if(fl.key==='fuel') val=val==='lp'?'LP (propane)':'Natural gas'; return [fl.label, String(val), false, null, job.src[fl.key]==='ai'?'AI':job.src[fl.key]==='lookup'?'LOOKUP':null]; })); y-=3; });
+  if(!isBlank(v.notes)){ section('Notes'); para(v.notes,{size:9}); }
+  // code checks
+  var checks=(pkg.checks||[]).filter(function(c){ return c.result!=='info'; });
+  if(checks.length){ section('Code checks');
+    var tag={pass:['PASS',C.green],fail:['FAIL',C.red],warn:['CHECK',C.amber],cant:['NOT HEARD',C.grey],confirm:['CONFIRM',C.amber]};
+    checks.forEach(function(c){ var tg=tag[c.result]||[String(c.result).toUpperCase(),C.grey], body=wrap(c.area+': '+c.rule+(c.found?' - '+c.found:''),f,8,W-2*M-62);
+      need(body.length*10+2); page.drawText(tg[0],{x:M,y:y,size:7,font:fb,color:tg[1]}); body.forEach(function(l,k){ page.drawText(l,{x:M+62,y:y-k*10,size:8,font:f,color:C.ink}); }); y-=body.length*10+2; });
+  }
+  // riser & gas
+  section('Riser & gas');
+  grid([['Riser',job.layout?G.riserFile(job.layout, job.kwDrawing, job.grounding):'not picked'],['Gas iso',pkg.iso&&pkg.iso.name||'-']]);
+  (pkg.gas&&pkg.gas.legs||[]).forEach(function(lg){ para('- '+lg.leg+': '+(lg.size||'?')+' ('+lg.ft+' ft)',{size:8.5,indent:8}); });
+  if(pkg.iso && pkg.iso.notes && pkg.iso.notes.length) para(pkg.iso.notes.join(' '),{size:8,color:C.grey});
+  // flags
+  var fl=summaryFlags(); if(fl.length){ section('Flags'); fl.forEach(function(x){ para('- '+x.t,{size:8.5,color:x.cls==='bad'?C.red:C.ink}); }); }
+  para('The pick sheet, paperwork, load calcs, riser and gas iso follow.',{size:7.5,color:C.grey});
+  var n=doc.getPageCount(); doc.getPages().forEach(function(pg,i){ pg.drawText(ascii('Walkthrough AI  ·  '+(v.customer||'')+'  ·  summary page '+(i+1)+' of '+n),{x:M,y:18,size:7,font:f,color:C.grey}); });
+}
+
+/* ---------- homeowner welcome package: four reference sheets, filled in with their job ----------
+   Your new system · During an outage · The same outage side by side · Safety & clearances · Maintenance & exercise.
+   Written in plain language for the homeowner; general guidance, with the manufacturer's manual as the final word. */
+async function welcomePackBytes(){
+  if(!window.PDFLib) throw new Error('PDF library not loaded');
+  var P=PDFLib, doc=await P.PDFDocument.create(), f=await doc.embedFont(P.StandardFonts.Helvetica), fb=await doc.embedFont(P.StandardFonts.HelveticaBold);
+  var W=612, H=792, M=48, y=0, page=null, v=job.v;
+  var C={ orange:P.rgb(0.96,0.41,0), ink:P.rgb(0.12,0.13,0.16), grey:P.rgb(0.42,0.42,0.45), soft:P.rgb(0.98,0.95,0.91), line:P.rgb(0.85,0.85,0.87), red:P.rgb(0.72,0.1,0.1) };
+  var brand=v.genBrand&&v.genBrand!=='Other'?v.genBrand:'standby', kw=v.genKw?v.genKw+' kW':'';
+  var fuel=v.fuel==='lp'?'propane (LP)':v.fuel==='ng'?'natural gas':'';
+  function wrap(t, font, sz, w){ t=ascii(t); var out=[], cur=''; t.split(' ').forEach(function(wd){ var tt=cur?cur+' '+wd:wd; if(cur && font.widthOfTextAtSize(tt,sz)>w){ out.push(cur); cur=wd; } else cur=tt; }); out.push(cur); return out; }
+  function sheet(title, sub){
+    page=doc.addPage([W,H]); y=H-M;
+    page.drawRectangle({x:0,y:H-8,width:W,height:8,color:C.orange});
+    page.drawText('ALWAYS ON GENERATORS',{x:M,y:y,size:9,font:fb,color:C.orange}); y-=30;
+    page.drawText(ascii(title),{x:M,y:y,size:22,font:fb,color:C.ink}); y-=18;
+    if(sub){ page.drawText(ascii(sub),{x:M,y:y,size:10.5,font:f,color:C.grey}); y-=10; }
+    y-=12;
+  }
+  function h(t){ y-=4; page.drawText(ascii(t),{x:M,y:y,size:12,font:fb,color:C.orange}); y-=16; }
+  function p(t, opt){ opt=opt||{}; var sz=opt.size||10.5, font=opt.bold?fb:f; wrap(t,font,sz,W-2*M-(opt.indent||0)).forEach(function(l){ page.drawText(l,{x:M+(opt.indent||0),y:y,size:sz,font:font,color:opt.color||C.ink}); y-=sz+4; }); y-=opt.after==null?4:opt.after; }
+  function bullets(list){ list.forEach(function(t){ var ls=wrap(t,f,10.5,W-2*M-16); page.drawText('-',{x:M+4,y:y,size:10.5,font:fb,color:C.orange}); ls.forEach(function(l){ page.drawText(l,{x:M+16,y:y,size:10.5,font:f,color:C.ink}); y-=14.5; }); y-=2; }); y-=4; }
+  function facts(rows){
+    var lw=150, top=y+13, hgt=0; rows=rows.filter(function(r){ return r[1]; });
+    rows.forEach(function(r){ hgt+=wrap(r[1],f,10.5,W-2*M-lw-20).length*14+4; });
+    page.drawRectangle({x:M-8,y:top-hgt-14,width:W-2*M+16,height:hgt+14,color:C.soft});
+    rows.forEach(function(r){ var ls=wrap(r[1],f,10.5,W-2*M-lw-20); page.drawText(ascii(r[0]),{x:M,y:y,size:9.5,font:fb,color:C.grey}); ls.forEach(function(l){ page.drawText(l,{x:M+lw,y:y,size:10.5,font:f,color:C.ink}); y-=14; }); y-=4; });
+    y-=14;
+  }
+  function footer(){ doc.getPages().forEach(function(pg,i,all){ pg.drawText(ascii('Prepared for '+(v.customer||'you')+(v.address?' - '+v.address:'')+'   |   Always On Generators - EC13016371 - LI100055   |   '+(i+1)+' of '+all.length),{x:M,y:24,size:7.5,font:f,color:C.grey}); }); }
+
+  // what stays on: from the load calc's shed list, the named managed loads, and the pool
+  var lc=pkg.lc||{}, shed=(lc.autoShed&&lc.autoShed.shed||[]).map(function(x){ return x.replace(/\s*\([^)]*\)/,''); });
+  var managed=String(v.managedLoads||'');
+  var backed = shed.length || managed ? 'Your home is covered with load management: the generator powers the house, and a few large appliances are switched off or held back while it runs so it is never overloaded.' : 'The whole house is backed up.';
+  var held = shed.length ? shed.join(', ') : managed ? managed : '';
+
+  // 1 - your new system
+  sheet('Welcome to your new generator', 'Prepared for '+(v.customer||'you')+(v.address?' - '+v.address:''));
+  p('Thank you for choosing Always On Generators. These pages are a quick reference for your new standby generator: what you have, what happens in an outage, how to stay safe, and how to keep it ready. Keep them with your owner\'s manual.');
+  h('Your new system');
+  facts([['Generator', [brand==='standby'?'':brand, kw, v.cooling?v.cooling+'-cooled':'', 'standby generator'].filter(Boolean).join(' ')],
+    ['Fuel', fuel ? fuel.charAt(0).toUpperCase()+fuel.slice(1)+(v.fuel==='lp'&&v.tankGal?' - '+(+v.tankCount>1?v.tankCount+' x ':'')+v.tankGal+' gallon tank'+(v.tankPlace==='UG'?' (underground)':v.tankPlace==='AG'?' (above ground)':''):'') : ''],
+    ['Transfer switch', (+v.swCount>1?v.swCount+' automatic transfer switches':'Automatic transfer switch')+(v.swAmps?', '+v.swAmps+' amp':'')+(v.swLoc==='at the meter'?', outside next to your electric meter':v.swLoc==='inside'?', inside next to your main panel':v.swLoc?', outside behind your main panel':'')],
+    ['Generator location', v.genSpot||''],
+    ['Emergency stop', v.estopLoc?'Red button at '+v.estopLoc+' - press it to shut the generator down in an emergency.':'Red emergency stop button near the generator - press it to shut the generator down in an emergency.'],
+    ['Fuel shutoff', v.fuel==='lp'?'At the propane tank (and the shutoff valve right at the generator).':v.fuel==='ng'?'At the gas meter (and the shutoff valve right at the generator).':''],
+    ['What is backed up', backed],
+    ['Held back while it runs', held]]);
+  h('How it works, in one line');
+  p('When the utility power goes out, the transfer switch disconnects your home from the utility, the generator starts, and the switch connects your home to the generator. When utility power comes back, it all switches back on its own. You do not have to do anything.');
+
+  // 2 - during an outage
+  sheet('During a power outage', 'What to expect and what to do');
+  h('What happens');
+  bullets(['The lights go out for a short time - usually about 10 to 30 seconds - while the generator starts and the transfer switch moves your home over.',
+    'The generator runs your home until utility power is back and steady. Then the switch moves your home back to the utility, and the generator keeps running for a few minutes to cool down before it shuts off.',
+    'You will hear it running. That is normal. It is louder in the first seconds after it starts.',
+    held ? 'Because your system uses load management, some large appliances ('+held+') may stay off or wait to come on while the generator runs. That is normal and protects the generator.' : 'Your whole house runs on the generator. Large loads like air conditioning may take a moment to start after the switch.']);
+  h('Good habits while it runs');
+  bullets(['Stagger big appliances (oven, dryer, pool, EV charger) instead of starting them all at once.',
+    'Keep doors, windows and vents near the generator closed if you can, and keep the area around it clear.',
+    v.fuel==='lp'?'In a long outage, watch your propane level and call your propane company before it runs low.':'Natural gas is supplied by the utility; in a long outage the generator keeps running as long as gas is available.',
+    'Do not touch, cover or work on the generator while it is running.']);
+  h('Call us if');
+  bullets(['The generator does not start in an outage, or the controller shows a red light or an alarm.',
+    'You hear unusual knocking, grinding or a change in sound, or see smoke.',
+    'Power is back from the utility but the generator keeps running for more than 30 minutes.']);
+  p('If you smell gas, see the Safety page first.',{bold:true,color:C.red});
+
+  // 2b - side by side: the same outage with the generator and without it
+  sheet('The same outage, side by side', 'With your generator vs. without one');
+  var well=(job.loads||[]).some(function(L){ return L.type==='well'; }) || /\bwell\b/i.test(String(v.notOnSchedule||''));
+  var rowsVs=[
+    ['When the power goes out', 'Back on by itself in about 10-30 seconds. Day or night, home or away.', 'Dark until the utility restores power - hours, or days to weeks after a hurricane.'],
+    ['Air conditioning', held&&/a\/?c|ac\b/i.test(held)?'Runs (on a managed system it may take turns with other big loads).':'Keeps running - the house stays cool and dry.', 'Off. In Florida the house heats up and humidity builds within hours; mold can follow in a long outage.'],
+    ['Refrigerator & freezer', 'Keep running - no lost food.', 'A closed refrigerator keeps food safe about 4 hours; a full freezer about 48 hours (USDA). Then it gets thrown out.'],
+    ['Lights, outlets, phones, Wi-Fi', 'Work - charge phones, keep internet and security cameras up.', 'Flashlights and car chargers; internet and cameras go down.'],
+    ['Cooking & hot water', (v.range==='gas'?'Gas range works':'Range and oven work')+'; '+(v.waterHeater?'water heater keeps running.':'hot water keeps coming.'), 'Electric range and electric water heater are off.']
+  ].concat(well?[['Water', 'Well pump runs - water and toilets work.', 'Well pump is off - no running water or flushing.']]:[])
+   .concat([['Garage door, gate, security', 'Work normally.', 'Garage door by hand; alarm and gate on battery until it runs out.'],
+    ['Medical equipment & comfort', 'Keeps running (oxygen, CPAP, lift chairs, fans).', 'Off unless on a battery backup.'],
+    ['Portable generators & cords', 'Not needed.', 'Extension cords, refueling every few hours, and carbon monoxide risk if run too close to the house.'],
+    ['You', 'Nothing to do - it switches over and back on its own.', 'Stay with family, a hotel or a shelter, or wait it out in the heat.']]);
+  var cx=[M, M+130, M+130+(W-2*M-130)/2], cw=(W-2*M-130)/2-10;
+  page.drawRectangle({x:cx[1]-4,y:y-6,width:cw+8,height:22,color:P.rgb(0.88,0.96,0.9)});
+  page.drawRectangle({x:cx[2]-4,y:y-6,width:cw+8,height:22,color:P.rgb(0.98,0.9,0.9)});
+  page.drawText('WITH YOUR GENERATOR',{x:cx[1],y:y,size:10,font:fb,color:P.rgb(0.1,0.5,0.25)});
+  page.drawText('WITHOUT ONE',{x:cx[2],y:y,size:10,font:fb,color:C.red});
+  y-=24;
+  rowsVs.forEach(function(r){
+    var a1=wrap(r[1],f,9.5,cw), a2=wrap(r[2],f,9.5,cw), lb=wrap(r[0],fb,9.5,120), n=Math.max(a1.length,a2.length,lb.length), hh=n*12.5+12;
+    lb.forEach(function(l,i){ page.drawText(l,{x:cx[0],y:y-i*12.5,size:9.5,font:fb,color:C.ink}); });
+    a1.forEach(function(l,i){ page.drawText(l,{x:cx[1],y:y-i*12.5,size:9.5,font:f,color:C.ink}); });
+    a2.forEach(function(l,i){ page.drawText(l,{x:cx[2],y:y-i*12.5,size:9.5,font:f,color:C.ink}); });
+    page.drawLine({start:{x:M,y:y-n*12.5+5},end:{x:W-M,y:y-n*12.5+5},thickness:0.6,color:C.line}); y-=hh;
+  });
+  y-=6;
+  p(held?'Your system uses load management, so '+held+' may wait to run while the generator is on. Everything else above runs as shown.':'Your whole house is backed up, so everything above runs as shown.',{size:9,color:C.grey});
+
+  // 3 - safety & clearances
+  sheet('Safety & clearances', 'Please read and keep');
+  h('Carbon monoxide (CO)');
+  bullets(['Generator exhaust contains carbon monoxide, which you cannot see or smell. Make sure you have working CO alarms on every level of the home and near bedrooms.',
+    'Never enclose the generator, build around it, or move it closer to the house, windows, doors or vents.',
+    'If a CO alarm goes off, get everyone outside to fresh air right away.']);
+  h('Keep it clear');
+  bullets(['Keep at least 5 feet clear in front of the generator and keep its sides and top uncovered - nothing stored on or against it.',
+    'Keep plants, mulch, grass clippings and debris away from the enclosure and its air openings.',
+    'Do not let sprinklers spray directly on it, and do not pressure-wash it.',
+    'Keep the path to the emergency stop, the transfer switch and the fuel shutoff clear.']);
+  h('If you smell gas');
+  bullets(['Do not start or stop the generator, flip switches, or use a phone near the smell.',
+    'Leave the area, then call your '+(v.fuel==='lp'?'propane company':'gas utility')+' from a safe distance.',
+    'Once the '+(v.fuel==='lp'?'propane company':'gas company')+' clears the leak, call us. We’ll inspect the generator and gas line before it runs again.']);
+  h('Storms & flooding');
+  bullets(['Before a storm, clear loose items from around the generator and make sure the area is free of debris.',
+    v.fuel==='lp'?'Before hurricane season, check your propane level and top it off.':'Keep the gas meter area clear and accessible.',
+    'If floodwater reaches the generator, do not run it - shut it down with the emergency stop and call us.']);
+  p('Your generator can start on its own at any time (outages and its weekly exercise). Only trained technicians should open or service it.',{bold:true,size:10});
+
+  // 4 - maintenance & exercise
+  sheet('Maintenance & exercise', 'Keeping it ready');
+  h('Exercise');
+  p('Your generator runs itself for a short test on a set day and time (usually once a week) to keep it ready. During the test it runs for a few minutes without powering your home. If you would like the day or time changed, call us.');
+  h('Yearly service');
+  bullets(['Have it serviced at least once a year: oil and filter, air filter, spark plugs, battery test, inspection of the fuel and electrical connections, and a load test.',
+    'After a long outage, call us - many manufacturers call for an oil change after extended run time.',
+    'Keep the controller in AUTO. If it is ever in OFF or MANUAL, it will not start on its own in an outage.',
+    'Follow your owner\'s manual for the exact schedule for your model. Your warranty may depend on yearly service.']);
+  h('Service log');
+  var cols=[M, M+110, M+300], rowH=24;
+  page.drawRectangle({x:M,y:y-6,width:W-2*M,height:20,color:C.soft});
+  [['Date',cols[0]],['Work done',cols[1]],['Technician / notes',cols[2]]].forEach(function(c){ page.drawText(c[0],{x:c[1]+4,y:y,size:9.5,font:fb,color:C.ink}); });
+  y-=10;
+  for(var i=0;i<8;i++){ y-=rowH; page.drawLine({start:{x:M,y:y},end:{x:W-M,y:y},thickness:0.6,color:C.line}); }
+  [cols[1],cols[2]].forEach(function(x){ page.drawLine({start:{x:x,y:y},end:{x:x,y:y+rowH*8+10},thickness:0.6,color:C.line}); });
+  y-=20;
+  p('Questions any time - call Always On Generators.',{bold:true});
+  footer();
+  doc.setTitle(ascii('Welcome package - '+(v.customer||'')));
+  return await doc.save();
+}
+/* ---------- draft site plan → Site Annotator ----------
+   Builds the house-format site plan on the survey: the generator, switch, meter, gas meter / tank and poly
+   run, the "Proposed location of generator" box (and the LPG tank box), and the address title. It opens in the
+   Site Annotator, which asks the tech to tap each spot (generator, switch, meter, gas meter / tank) — a guess
+   from the walk-through alone was too often on the wrong side of the house. With the AI key, the AI only finds
+   blank spots on the survey for the two text boxes. Everything stays a normal markup to drag or edit. */
+function sitePlanLabels(v, said){
+  var lq = v.cooling==='liquid' || +v.genKw>28, kw = +v.genKw ? Math.round(+v.genKw)+'KW'+(lq?' LQ':'') : 'Generator';
+  var mm = v.meterType==='meter main', meterWord = mm ? 'Metermain' : 'Meter';
+  var atMeter = !v.swLoc || v.swLoc==='at the meter';
+  var lp = v.fuel==='lp', newTank = lp && v.tankNew!=='existing', ug = v.tankPlace==='UG';
+  var gal = +v.tankGal || 500, poly = +v.gasPolyFt || 0;
+  var lot = +v.propLineFt ? (+v.propLineFt)+'\'' : '__\'';
+  var stand = v.genOnStand==='yes' || +v.standFt>0;
+  var genLines = ['Proposed location of generator',
+    '-Generator will be installed in accordance to manufacturer\'s instructions',
+    '-Generator will be '+(lq ? '___" x ___"' : '48" x 26"'),
+    '-Generator will be +18" from the house (SWRI)',
+    '-Generator will be 5\' from any opening window or door (4.1.4 NFPA 37)',
+    '-CO detectors are existing (M1905.2.5)',
+    '-Generator will be '+lot+' from the lot line',
+    '-Generator will be placed Above BFE+1\'',
+    stand ? '-Generator will be placed onto an engineered stand' : '-Generator will be placed onto an engineered pre-cast pad'];
+  var tankLines = newTank ? ['Proposed location of '+gal+'-gallon LPG tank'].concat(ug ? ['-Tank will be buried', '-Tank will be AG/UG style',
+      '-Tank will be strapped to tie down augers with nylon coated 5/16" steel cabling', '-Tank will have a magnesium anti-corrosion anode'] : ['-Tank will be above ground'])
+    .concat(['-Tank will be 10\' from a building or buildable line (6.4.2.3)', '-Tank will be 10\' from any source of ignition (6.4.4.4)',
+      '-Tank will be 10\' from driveway or VBP will be provided (6.8.6.1(B)']) : null;
+  var talk = String(v.notes||'')+' '+String(said||''), seal = /\bseal(ed|ing)?\b[^.]{0,40}\bwindow|\bwindow\b[^.]{0,40}\bseal/i.exec(talk);
+  var winWord = seal && /\b(bath(room)?|bathrm|bedroom|kitchen|garage|laundry)\b/i.exec(talk.slice(Math.max(0, seal.index-20), seal.index+seal[0].length));
+  return { genLabel: kw, swLabel: atMeter ? meterWord+'/ATS' : 'Panel/ATS', meterLabel: atMeter ? null : meterWord,
+    ngMeter: v.fuel==='ng', tank: lp, tankLabel: lp ? (newTank ? gal+' Gallon' : 'Existing '+gal+' Gallon') : null,
+    polyLabel: poly ? poly+'\' Poly' : null, genLines: genLines, tankLines: tankLines,
+    seal: seal ? (winWord ? winWord[1].replace(/bathroom|bath\b/i,'Bathrm').replace(/^\w/,function(c){return c.toUpperCase();})+' window to be sealed' : 'Window to be sealed') : null,
+    lotNeeded: !+v.propLineFt, liquid: lq };
+}
+async function sitePlanSpots(v, L){
+  // The tech taps where each item goes; the AI only finds blank spots on the survey for the two text boxes.
+  var key=getKey(); if(!key || !survey || navigator.onLine===false) return null;
+  var prompt = 'This is a property survey. Find blank areas for text boxes that do not cover the lot, the house, the street or the surveyor\'s title block, notes or legend. '+
+    'Each box is about 45% of the page wide and 18% tall. Coordinates are fractions of page 1 (x from the left edge, y from the top edge, 0 to 1), for the box\'s top-left corner. '+
+    'Return STRICT JSON only: {"genBox":[x,y]'+(L.tankLines?',"tankBox":[x,y]':'')+'}';
+  var doc = survey.kind==='pdf' ? {type:'document',source:{type:'base64',media_type:'application/pdf',data:survey.b64}} : {type:'image',source:{type:'base64',media_type:survey.media,data:survey.b64}};
+  var r = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+    headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:getModel(),max_tokens:200,messages:[{role:'user',content:[doc,{type:'text',text:prompt}]}]})});
+  var j = await r.json().catch(function(){return null;}); if(!r.ok) throw new Error((j&&j.error&&j.error.message)||('HTTP '+r.status));
+  return parseJSON((j&&j.content||[]).map(function(c){return c.text||'';}).join(''));
+}
+function sitePlanBuild(v, L, S){
+  S = S || {}; var pt = function(a){ return Array.isArray(a) && a.length===2 && isFinite(+a[0]) && isFinite(+a[1]) ? [+a[0], +a[1]] : null; };
+  var g = pt(S.gen) || [0.45,0.45], near = function(a, dx, dy){ return pt(a) || [g[0]+dx, g[1]+dy]; };
+  var genLines = L.genLines.slice();
+  var brand = String((v.genBrand||'')+' '+(v.genModel||'')).toLowerCase();
+  var P = { title: v.address||'', genKw: +v.genKw||0, liquid: !!L.liquid, lotFt: +v.propLineFt||0, tankGal: L.tank ? String(+v.tankGal||500) : '', gen: g, genLabel: L.genLabel, genPic: /kohler/.test(brand) ? 'kohler' : /briggs/.test(brand) ? 'briggs' : /cummins/.test(brand) ? 'cummins' : 'generac', sw: near(S.sw, 0.05, 0.05), swLabel: L.swLabel,
+    genBox: { at: pt(S.genBox) || [0.03,0.72], lines: genLines }, notes: [] };
+  if (L.meterLabel){ P.meter = near(S.meter, 0.08, 0.04); P.meterLabel = L.meterLabel; }
+  if (L.ngMeter) P.ngMeter = near(S.ngMeter, 0.07, 0.09);
+  if (L.tank){ P.tank = near(S.tank, -0.1, -0.12); P.tankLabel = L.tankLabel; if (L.tankLines) P.tankBox = { at: pt(S.tankBox) || [0.03,0.06], lines: L.tankLines }; }
+  if (L.polyLabel && (P.tank || P.ngMeter)) P.polyLabel = L.polyLabel;
+  if (L.seal) P.notes.push({ text: L.seal, at: near(S.window, 0.04, -0.05) });
+  return P;
+}
+function sitePlanHandoff(rec){
+  return new Promise(function(res, rej){ try{ var rq=indexedDB.open('aog_siteplan_handoff',1);
+    rq.onupgradeneeded=function(e){ e.target.result.createObjectStore('h'); };
+    rq.onsuccess=function(e){ var tx=e.target.result.transaction('h','readwrite'); tx.objectStore('h').put(rec,'plan'); tx.oncomplete=function(){ res(); }; tx.onerror=function(){ rej(tx.error); }; };
+    rq.onerror=function(){ rej(rq.error); }; }catch(x){ rej(x); } });
+}
+async function openSitePlan(){
+  var out=$('sitePlanOut');
+  if(!job.confirmed){ setStatus('err','Confirm the summary first.',out); return; }
+  if(!survey){ setStatus('err','Add the survey first (📎 Survey at the top) — the site plan is drawn on it.',out); return; }
+  // open the tab now (inside the tap) so the phone doesn't block it, then point it at the annotator when ready
+  var win=null; try{ win=window.open('', '_blank'); if(win) win.document.write('<p style="font:16px sans-serif;padding:24px">Building the draft site plan…</p>'); }catch(e){ win=null; }
+  var v=job.v, L=sitePlanLabels(v, $('transcript').value), S=null;
+  if(getKey()){
+    setStatus('busy','Finding blank spots on the survey for the text boxes…',out);
+    try{ S=await sitePlanSpots(v, L); }catch(e){ S=null; }
+  }
+  var P=sitePlanBuild(v, L, S);
+  try{
+    var bytes=Uint8Array.from(atob(survey.b64), function(c){ return c.charCodeAt(0); }).buffer;
+    await sitePlanHandoff({ ts: Date.now(), bytes: bytes, name: survey.name || (survey.kind==='pdf'?'survey.pdf':'survey.jpg'), type: survey.kind==='pdf' ? 'application/pdf' : (survey.media||'image/jpeg'), plan: P });
+  }catch(e){ if(win) try{ win.close(); }catch(x){} setStatus('err','Couldn’t hand the survey to the Site Annotator ('+(e&&e.message||e)+').',out); return; }
+  var url='../site-annotator/?walkthrough=plan';
+  if(win){ try{ win.location.href=new URL(url, location.href).href; }catch(e){ location.href=url; } } else location.href=url;
+  var todo=[L.lotNeeded ? 'Lot-line distance wasn’t said — fill in the *** in the generator note.' : ''].filter(Boolean);
+  setStatus('ok','Opened in the Site Annotator — tap where each item goes, then export.'+(todo.length?' '+todo.join(' '):''),out);
+}
+
+async function saveWelcomePack(){
+  if(!job.confirmed){ setStatus('err','Confirm the summary first.',$('pkgStatus')); return; }
+  try{ saveBytes(await welcomePackBytes(), ascii('Welcome package - '+(job.v.customer||'Homeowner')).replace(/[\\/:*?"<>|]/g,'')+'.pdf'); }
+  catch(e){ setStatus('err','Couldn’t make the welcome package: '+e.message,$('pkgStatus')); }
+}
+
+async function downloadPackage(){
+  if(!window.PDFLib){ setStatus('err','The PDF library hasn’t loaded — check the connection and try again.',$('pkgStatus')); return; }
+  // Fill every form and print the paperwork first, so the package always has it (once per confirmed job).
+  if(!(pkg.formPdfs && pkg.formPdfs.length && pkg.filledFor===jobStamp())){
+    var filled=await fillAll(true);
+    if(!filled) setStatus('info','Building the package without the forms (fill was cancelled)…',$('pkgStatus'));
+  }
+  setStatus('busy','Building the package PDF…',$('pkgStatus'));
+  try{
+    var P=PDFLib, doc=await P.PDFDocument.create(), font=await doc.embedFont(P.StandardFonts.Helvetica), bold=await doc.embedFont(P.StandardFonts.HelveticaBold);
+    await summaryPages(doc, font, bold);
+    // a short page saying what couldn't be attached (riser or iso pack missing, etc.)
+    function notePage(t){ var pg=doc.addPage([612,792]); pg.drawText(ascii(t).slice(0,110),{x:40,y:740,size:10,font:font}); }
+    // the pick sheet, then the paperwork (Estimate, Site Visit, Pre-Checklist, Gas Install), then the load calc sheets (managed, then unmanaged)
+    try{ var pd=await P.PDFDocument.load(await pickSheetBytes()); (await doc.copyPages(pd, pd.getPageIndices())).forEach(function(p){ doc.addPage(p); }); }catch(e){}
+    for(var fi=0; fi<(pkg.formPdfs||[]).length; fi++){ try{ var fd=await P.PDFDocument.load(pkg.formPdfs[fi].bytes.slice(0), {ignoreEncryption:true}); (await doc.copyPages(fd, fd.getPageIndices())).forEach(function(p){ doc.addPage(p); }); }catch(e){} }
+    for(var li=0; li<(pkg.lcPdf||[]).length; li++){ try{ var ld=await P.PDFDocument.load(pkg.lcPdf[li].bytes.slice(0)); (await doc.copyPages(ld, ld.getPageIndices())).forEach(function(p){ doc.addPage(p); }); }catch(e){} }
+    // append the riser drawing when the pack is on the hub
+    try{ var rb=await riserBytes(); var rd=await P.PDFDocument.load(rb); var pages=await doc.copyPages(rd, rd.getPageIndices()); pages.forEach(function(p){ doc.addPage(p); }); }
+    catch(e){ notePage('Riser drawing not attached: '+(job.layout?G.riserFile(job.layout, job.kwDrawing, job.grounding):'no layout')+' - '+(e&&e.message||'pack not on the hub yet')); }
+    if(job.v.fuel){ try{ var ib=await isoBytes(); var idoc=await P.PDFDocument.load(ib); (await doc.copyPages(idoc, idoc.getPageIndices())).forEach(function(p){ doc.addPage(p); }); }
+      catch(e){ notePage('Gas iso not attached: '+(pkg.iso&&pkg.iso.name||'none picked')+' - '+(e&&e.message||'')); } }
+    doc.setTitle('Walkthrough AI - '+ascii(job.v.customer||'job'));
+    doc.setKeywords(['AOGGENPACK1:'+btoa(unescape(encodeURIComponent(JSON.stringify({v:job.v,src:job.src,layout:job.layout,grounding:job.grounding,kw:job.kwDrawing}))))+':ENDAOGGENPACK']);
+    var bytes=await doc.save(), name='Walkthrough AI - '+ascii(job.v.customer||'job').replace(/[\\/:*?"<>|]/g,'')+'.pdf';
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setStatus('info','Package PDF saved.',$('pkgStatus'));
+  }catch(e){ setStatus('err','Couldn’t build the PDF: '+e.message,$('pkgStatus')); }
+}
+
+var sheetReady = fetch('genpack-sheet.json').then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+  .then(function(sh){ G.useSheet(sh); var m=sh.meta||{}; $('sheetGate').innerHTML='Built from Eric\'s template sheet (<b>'+esc(m.source||'sheet')+'</b>, converted '+esc(m.built||'')+'). Only lines marked Current go on the pick list; only signed-off code checks run. <b>Check</b> = count or confirm by hand.'; return true; })
+  .catch(function(e){ setStatus('err','Couldn’t load the Walkthrough AI template sheet ('+e.message+'). Reload with a connection once so it’s kept offline.'); return false; });
+sheetReady.then(loadJob);
+</script>
+<script src="../aog-footer.js"></script>
+</body>
+</html>
